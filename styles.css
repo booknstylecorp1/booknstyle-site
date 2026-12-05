@@ -44,7 +44,8 @@
   --grad-gold-text: linear-gradient(100deg, #F0D3AE 0%, #DFB990 35%, #C8956A 70%, #E7C59D 100%);
 
   --serif: "Bodoni Moda", "Didot", "Bodoni 72", Georgia, serif;
-  --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* The app's own font first (San Francisco on iPhone, iPad and Mac, as in the app, lib/theme.ts); Inter elsewhere (Dec 5 2026) */
+  --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, system-ui, sans-serif;
 
   /* Type scale (fluid, 390px to 1440px) */
   --fs-display: clamp(2.9rem, 1.55rem + 4.6vw, 5.75rem);
@@ -1375,3 +1376,245 @@ html:not(.js) .calc { display: none; }
   .calc__box--money > span { padding-left: 5px; }
   .calc__box--money input { padding-left: 2px; padding-right: 2px; }
 }
+
+/* ==========================================================================
+   25. The app's look (Dec 5 2026, owner: "make the website reflect more what
+   the app currently looks like"). One shared look with the app (lib/theme.ts):
+   its dark palette, radii and spacing; the logo pill with its passing light
+   (lib/brandMark.ts); plain glass with champagne accents (the Dec 1 glass
+   direction: restraint, champagne only on the main action and the selected
+   part); the current app screens in a clean iPhone frame; the 3D category
+   icons; the Shops section; the official social links.
+   ========================================================================== */
+:root {
+  /* lib/theme.ts, dark palette */
+  --app-bg: #0E1018;
+  --app-surface: #181B26;
+  --app-muted: rgba(34, 37, 48, .5);
+  --app-border: #262936;
+  --app-border-strong: #363A4A;
+  --app-accent-soft: #3A2E22;
+  --app-edge: #ECC8A0;
+  /* lib/theme.ts, light palette (the Trust section is light) */
+  --app-l-surface: #FFFFFF;
+  --app-l-border: #EFEAE0;
+  --app-l-ink: #1A1F36;
+  /* lib/theme.ts radii and spacing */
+  --r-sm: 6px; --r-md: 10px; --r-lg: 14px; --r-xl: 20px;
+  --s-xs: 4px; --s-sm: 8px; --s-md: 12px; --s-lg: 16px; --s-xl: 20px; --s-xxl: 24px; --s-3xl: 32px; --s-4xl: 48px;
+  --radius: var(--r-xl);
+  /* Glass, as the app draws it where Apple's glass can't: a clear, blurred layer with a thin light edge */
+  --glass-fill: rgba(255, 255, 255, .055);
+  --glass-fill-strong: rgba(24, 27, 38, .62);
+  --glass-edge: rgba(255, 255, 255, .11);
+  --glass-hi: inset 0 1px 0 rgba(255, 255, 255, .09);
+  --glass-blur: blur(22px) saturate(1.7);
+}
+
+/* ---- 25.1 The logo pill (lib/brandMark.ts: 30 pt pill, 17 pt wordmark, 13 pt each side,
+   a faint champagne wash on clear glass and a thin champagne edge). A little larger on a computer. ---- */
+.brand-pill { --s: 1; position: relative; z-index: 60; margin-right: auto; min-height: 44px; display: inline-flex; align-items: center; border-radius: 999px; }
+@media (min-width: 960px) { .brand-pill { --s: 1.14; } }
+.brand-pill__glass {
+  position: relative; display: block; overflow: hidden; isolation: isolate;
+  width: calc(130.5px * var(--s)); height: calc(30px * var(--s)); border-radius: 999px;
+  background: rgba(200, 149, 106, .12);
+  -webkit-backdrop-filter: blur(14px) saturate(1.6); backdrop-filter: blur(14px) saturate(1.6);
+  box-shadow: inset 0 0 0 1px rgba(236, 200, 160, .30), inset 0 1px 0 rgba(255, 246, 234, .06), 0 8px 24px -14px rgba(0, 0, 0, .7);
+  transition: box-shadow .4s var(--ease-out);
+}
+.brand-pill:hover .brand-pill__glass { box-shadow: inset 0 0 0 1px rgba(236, 200, 160, .5), inset 0 1px 0 rgba(255, 246, 234, .08), 0 10px 28px -14px rgba(200, 149, 106, .45); }
+.brand-pill__word { position: absolute; left: calc(13px * var(--s)); top: calc(8.5px * var(--s)); width: calc(104.5px * var(--s)); height: calc(17px * var(--s)); max-width: none; z-index: 1; }
+/* The passing light: a 34 pt band slanted 18 degrees, a warm white at 20% in its middle. It waits 1 s,
+   crosses in 3.2 s with a soft start and stop, then is gone until the 6.5 s loop comes round. */
+.brand-pill__sheen {
+  --from: calc(-51px * var(--s)); --to: calc(147.5px * var(--s));
+  position: absolute; z-index: 2; left: 0; top: calc(-15px * var(--s)); width: calc(34px * var(--s)); height: calc(60px * var(--s));
+  background: linear-gradient(90deg, rgba(255, 246, 234, 0), rgba(255, 246, 234, .2), rgba(255, 246, 234, 0));
+  transform: translateX(var(--from)) rotate(18deg); pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .brand-pill__sheen { animation: pill-sheen 6.5s linear infinite; }
+}
+@keyframes pill-sheen {
+  0% { transform: translateX(var(--from)) rotate(18deg); }
+  15.385% { transform: translateX(var(--from)) rotate(18deg); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  64.615% { transform: translateX(var(--to)) rotate(18deg); }
+  100% { transform: translateX(var(--to)) rotate(18deg); }
+}
+.brand-pill:focus-visible { outline-offset: 2px; border-radius: 999px; }
+
+/* ---- 25.2 Glass header: a soft frosted bar from the first view, a little more frosted once the page moves ---- */
+.site-header::before {
+  opacity: 1;
+  background: linear-gradient(180deg, rgba(10, 11, 17, .42), rgba(10, 11, 17, .18));
+  -webkit-backdrop-filter: blur(20px) saturate(1.6); backdrop-filter: blur(20px) saturate(1.6);
+  transition: background-color .5s, opacity .5s;
+}
+.site-header::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; pointer-events: none; opacity: 0; transition: opacity .5s;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .10) 25%, rgba(236, 200, 160, .16) 50%, rgba(255, 255, 255, .10) 75%, rgba(255, 255, 255, 0)); }
+.site-header.is-scrolled { box-shadow: none; }
+.site-header.is-scrolled::before { background: rgba(14, 16, 24, .66); }
+.site-header.is-scrolled::after { opacity: 1; }
+/* The links sit in one clear glass capsule, like the app's tab bar; the section in view gets the champagne word */
+@media (min-width: 960px) {
+  .site-nav ul { gap: 2px; padding: 4px; border-radius: 999px; background: var(--glass-fill); box-shadow: inset 0 0 0 1px var(--glass-edge), var(--glass-hi); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); }
+  .site-nav ul a { padding: 8px 16px; border-radius: 999px; transition: color .3s, background-color .4s; }
+  .site-nav ul a::after { display: none; }
+  .site-nav ul a:hover { background: rgba(255, 255, 255, .05); }
+  .site-nav ul a.is-active { color: var(--champ-l); background: rgba(255, 255, 255, .08); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06); }
+}
+@media (max-width: 959px) {
+  .nav-toggle { background: var(--glass-fill); border-color: var(--glass-edge); box-shadow: var(--glass-hi); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); }
+}
+
+/* ---- 25.3 Glass buttons and switches (the gold button stays solid champagne, the app's main action) ---- */
+.btn--ghost { background: var(--glass-fill); box-shadow: inset 0 0 0 1px var(--glass-edge), var(--glass-hi); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); }
+.btn--ghost:hover { background: rgba(255, 255, 255, .085); box-shadow: inset 0 0 0 1px rgba(236, 200, 160, .45), var(--glass-hi); }
+.aud, .tabs__list { background: var(--glass-fill); border-color: var(--glass-edge); box-shadow: var(--glass-hi); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); }
+.chip { background: var(--glass-fill-strong); border-color: var(--glass-edge); box-shadow: var(--glass-hi), 0 18px 40px -18px rgba(0, 0, 0, .8); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); }
+.motion-toggle, .film__ctrls .motion-toggle { background: var(--glass-fill-strong); border-color: var(--glass-edge); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); }
+.mock-chat { background: rgba(24, 27, 38, .78); border-color: var(--glass-edge); box-shadow: var(--glass-hi), 0 30px 60px -24px rgba(0, 0, 0, .85); -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); }
+.tools-more summary { -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); }
+
+/* ---- 25.4 A clean iPhone frame: a thin black border inside a slim metal edge, and the Dynamic Island.
+   Sizes follow the phone's own width (container units), so the island sits where it does on the phone. ---- */
+.phone { container-type: inline-size; }
+.phone__frame {
+  padding: 3.4%; border-radius: 15.6% / 7.2%;
+  background: #050608;
+  box-shadow:
+    0 0 0 1.5px #2C2F3A,
+    0 0 0 2.5px rgba(236, 200, 160, .22),
+    inset 0 0 0 1px rgba(255, 255, 255, .07),
+    0 50px 90px -30px rgba(0, 0, 0, .85),
+    0 30px 60px -40px rgba(200, 149, 106, .35);
+}
+.phone__screen { border-radius: 12.6% / 5.8%; }
+.phone__frame::after { inset: 3.4%; border-radius: 12.6% / 5.8%; background: linear-gradient(115deg, rgba(255,255,255,.07) 0%, rgba(255,255,255,0) 26%, rgba(255,255,255,0) 72%, rgba(255,255,255,.03) 100%); }
+.phone__frame::before {
+  content: ""; position: absolute; z-index: 1; left: 50%; translate: -50% 0;
+  top: 5.9cqw; width: 29cqw; height: 8.6cqw; border-radius: 999px; background: #000;
+  box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .06);
+}
+
+/* ---- 25.5 Hero: each phone fades out on its own a little past its middle, at every size, so the open
+   times are the last thing in view and the pro page's service list never shows here ---- */
+.hero__stage .phone__frame { -webkit-mask-image: linear-gradient(180deg, #000 40%, transparent 63%); mask-image: linear-gradient(180deg, #000 40%, transparent 63%); }
+.hero__fade { left: calc(50% - 50vw); right: calc(50% - 50vw); }
+@media (min-width: 1024px) { .hero__fade { height: 30%; } }
+/* The stage is only as tall as the part of the phones that shows */
+.hero__stage { height: clamp(350px, 27vw, 400px); }
+@media (max-width: 719px) { .hero__stage { height: 290px; } }
+.hero__stage .p-left .phone__screen, .hero__stage .p-right .phone__screen { filter: brightness(.9); }
+
+/* ---- 25.6 The category ribbon carries the app's 3D icons, each in the app's round Browse well ---- */
+.marquee { padding-block: 20px; }
+.marquee__track li { gap: 14px; }
+.cat__icon {
+  flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%;
+  background: radial-gradient(120% 120% at 30% 20%, #262A38 0%, var(--app-surface) 60%);
+  box-shadow: inset 0 0 0 1px var(--app-border), inset 0 1px 0 rgba(255, 255, 255, .06), 0 10px 24px -14px rgba(0, 0, 0, .8);
+}
+.cat__icon img { width: 30px; height: 30px; }
+@media (max-width: 599px) { .cat__icon { width: 44px; height: 44px; } .cat__icon img { width: 26px; height: 26px; } .marquee__track li { gap: 10px; } }
+
+/* ---- 25.7 App cards: separate cards with the app's 20 pt corners, surface and border ---- */
+.cards { gap: var(--s-md); background: none; border: 0; border-radius: 0; overflow: visible; }
+.card { border-radius: var(--r-xl); background: linear-gradient(180deg, var(--app-surface), #141722); box-shadow: inset 0 0 0 1px var(--app-border), inset 0 1px 0 rgba(255, 255, 255, .04); }
+.card:hover { background: linear-gradient(180deg, #1C2030, #161926); }
+.section--paper .cards { background: none; }
+.section--paper .card { background: var(--app-l-surface); box-shadow: inset 0 0 0 1px var(--app-l-border), 0 4px 16px rgba(26, 31, 54, .06); }
+.section--paper .card:hover { background: var(--app-l-surface); box-shadow: inset 0 0 0 1px #DDD6C5, 0 8px 24px rgba(26, 31, 54, .08); }
+.facts { border-radius: var(--r-xl); }
+.finale__card { border-color: var(--app-border-strong); }
+
+/* ---- 25.8 For shops ---- */
+.shops { overflow: clip; }
+.shops__glow { position: absolute; width: 860px; aspect-ratio: 1; right: -220px; top: -200px; background: radial-gradient(closest-side, rgba(200,149,106,.13), rgba(200,149,106,0)); pointer-events: none; }
+.glass-list { margin-top: 30px; display: grid; gap: 10px; }
+.glass-list li {
+  display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 14px; align-items: center;
+  padding: 14px 18px 14px 14px; border-radius: var(--r-xl);
+  background: var(--glass-fill); box-shadow: inset 0 0 0 1px var(--glass-edge), var(--glass-hi);
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+}
+.glass-list__icon { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--app-accent-soft); color: var(--champ); }
+.glass-list__icon svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.glass-list b { display: block; font-weight: 600; color: var(--text); font-size: 1rem; line-height: 1.35; }
+.glass-list li > span:last-child { color: var(--text-2); font-size: .93rem; line-height: 1.5; }
+.shops__cta { margin-top: 30px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; }
+.shops__hint { color: var(--text-3); font-size: .92rem; }
+.shops__hint b { color: var(--text-2); font-weight: 600; }
+.solo { --pw: clamp(224px, 20vw, 272px); position: relative; width: min(100%, 460px); height: calc(var(--pw) * 2.173 + 10px); }
+.solo .p-solo { position: absolute; left: 50%; top: 0; translate: -50% 0; }
+.glass-card {
+  display: grid; gap: 6px; padding: 16px 20px; border-radius: var(--r-xl);
+  background: rgba(24, 27, 38, .72); box-shadow: inset 0 0 0 1px var(--glass-edge), var(--glass-hi), 0 30px 60px -24px rgba(0, 0, 0, .85);
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+}
+.glass-card__label { font-size: .68rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; color: var(--champ); }
+.glass-card__url { display: flex; align-items: center; gap: 8px; font-size: .95rem; color: var(--text-2); white-space: nowrap; }
+.glass-card__url strong { color: var(--cream); font-weight: 600; }
+.glass-card__url svg { width: 16px; height: 16px; flex: none; fill: none; stroke: var(--champ-l); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* Over the screen's empty lower part, under the welcome choices, so no word on the screen is covered */
+.solo__card { position: absolute; z-index: 3; left: 50%; top: calc(var(--pw) * 1.79); translate: -92% 0; background: rgba(20, 22, 33, .9); }
+@media (max-width: 719px) {
+  .solo { --pw: 196px; }
+  .solo__card { left: 0; right: 0; translate: none; width: max-content; max-width: 100%; margin-inline: auto; }
+  .glass-card__url { font-size: .85rem; white-space: normal; overflow-wrap: anywhere; }
+}
+
+/* ---- 25.9 Official social links (owner, Dec 4 2026): Instagram, TikTok, X, YouTube, Facebook ---- */
+.social { display: flex; flex-wrap: wrap; gap: 10px; }
+.social--center { justify-content: center; }
+.social__btn {
+  width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: var(--cream); text-decoration: none;
+  background: var(--glass-fill); box-shadow: inset 0 0 0 1px var(--glass-edge), var(--glass-hi);
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  transition: color .3s, box-shadow .4s var(--ease-out), transform .4s var(--ease-out), background-color .3s;
+}
+.social__btn svg { width: 18px; height: 18px; fill: currentColor; }
+.social__btn:hover { color: var(--champ-l); background: rgba(255, 255, 255, .08); box-shadow: inset 0 0 0 1px rgba(236, 200, 160, .45), var(--glass-hi); transform: translateY(-2px); }
+.footer-col .social { display: flex; gap: 10px; }
+.footer-col .social a { min-height: 44px; min-width: 44px; display: grid; gap: 0; }
+.footer-col .social svg { width: 18px; height: 18px; fill: currentColor; stroke: none; }
+.footer-title--follow { margin-top: 30px; }
+.finale__follow { font-size: .72rem; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--champ-l); margin-top: 6px; }
+.nav-extra .social { margin-top: 2px; }
+@media (min-width: 960px) { .nav-extra .social { display: none; } }
+/* In the phone menu the social row keeps its own look, not the menu's big serif links */
+.site-nav .social { flex-direction: row; flex-wrap: wrap; gap: 10px; padding: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.site-nav .social .social__btn { display: grid; place-items: center; width: 44px; height: 44px; min-width: 44px; min-height: 44px; padding: 0; font-size: 1rem; line-height: 1; color: var(--cream); background: var(--glass-fill); box-shadow: inset 0 0 0 1px var(--glass-edge), var(--glass-hi); }
+.site-nav .social .social__btn::after { display: none; }
+
+/* ---- 25.10 Final review fixes (Dec 5 2026) ---- */
+/* Hero: the phones stay solid and the whole group fades once, so no phone ever shows through another.
+   The group box reaches above and to the sides of the stage so parallax and the tilted phones are never cut. */
+.hero__stage { --fade-pw: clamp(214px, 18vw, 270px); }
+.hero__stage .phone__frame { -webkit-mask-image: none; mask-image: none; }
+.hero__phones {
+  position: absolute; top: -120px; bottom: -200px; left: -80px; right: -80px; pointer-events: none;
+  -webkit-mask-image: linear-gradient(180deg, #000 calc(120px + var(--fade-pw) * .87), transparent calc(120px + var(--fade-pw) * 1.37));
+  mask-image: linear-gradient(180deg, #000 calc(120px + var(--fade-pw) * .87), transparent calc(120px + var(--fade-pw) * 1.37));
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
+}
+.hero__phones .phone { top: 120px; }
+@media (max-width: 719px) { .hero__stage { --fade-pw: 196px; } }
+@media (max-width: 199px) { .hero__stage { --fade-pw: var(--pc); } }
+/* One brand mark at a time in the first view: the pill names BookNStyle, so the big emblem drops its caption */
+.hero .gr--hero .gr__word, .wl-logo .gr__word { display: none; }
+/* The shop link card is as wide as its link, with its own padding on every screen */
+.solo__card { width: max-content; max-width: min(100vw - 40px, 360px); }
+/* Phones: For pros shows the No commission screen, one phone, the same size as the Shops phone */
+@media (max-width: 719px) {
+  #pros .chapter__visual { display: grid; }
+  #pros .trio { height: calc(196px * 2.173 + 10px); width: 100%; }
+  #pros .trio .p-1, #pros .trio .p-3 { display: none; }
+  #pros .trio .p-2 { --pw: 196px; }
+}
+/* Unsubscribe pages: the official social links under the support line */
+.wl-unsub .wl-unsub__follow { margin-top: 22px; text-transform: uppercase; letter-spacing: .22em; font-weight: 600; color: var(--champ-l); font-size: .7rem; }
+.wl-unsub .social { margin-top: 10px; }
+/* The support address stays on one line from 360 px up (Chrome breaks at its <wbr> marks even with nowrap) */
+@media (min-width: 360px) { .u-email { display: inline-block; } }
