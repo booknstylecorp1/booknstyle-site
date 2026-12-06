@@ -1,0 +1,40 @@
+/* booknstyle.com/waitlist, the Get the app page (Dec 2026). Loads after
+   ../styles.css and waitlist.css (the hero, the logo, the hooks and the
+   pro/all switch come from there). */
+
+.ga-hero { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; max-width: 720px; margin-inline: auto; }
+.ga-lead { margin-inline: auto; }
+.ga-hero .wl-hook { margin-inline: auto; }
+
+/* The card: the waitlist card's look, centered */
+.ga-card {
+  position: relative; width: 100%; max-width: 560px; margin-top: 32px;
+  display: grid; justify-items: center; gap: 24px;
+  border-radius: 30px; padding: clamp(24px, 4vw, 38px);
+  background: linear-gradient(180deg, rgba(34, 37, 62, .9), rgba(18, 20, 34, .94));
+  border: 1px solid var(--line);
+  box-shadow: 0 60px 120px -50px rgba(0, 0, 0, .9), inset 0 1px 0 rgba(255, 255, 255, .06);
+}
+.ga-card::before { content: ""; position: absolute; left: 12%; right: 12%; top: -1px; height: 1px; background: linear-gradient(90deg, rgba(223,185,144,0), rgba(223,185,144,.9), rgba(223,185,144,0)); }
+
+/* Store buttons: App Store first, Google Play first on Android (html.ga-android, set in the head) */
+.ga-badges { justify-content: center; gap: 14px; }
+.ga-badges .store-badge img { max-height: 52px; }
+html.ga-android .ga-badges [data-store="googlePlay"] { order: -1; }
+
+/* On a computer: the QR code. Never on a phone or tablet (html.ga-phone), or a narrow window. */
+.ga-qr { width: 100%; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 20px; align-items: center; text-align: left; padding-top: 24px; border-top: 1px solid var(--line); }
+.ga-qr__code { width: 124px; height: 124px; padding: 8px; border-radius: 16px; background: #F5F4EE; box-shadow: 0 0 0 1px rgba(223, 185, 144, .45); }
+.ga-qr__text { color: var(--text-2); font-size: .92rem; line-height: 1.55; }
+.ga-qr__text strong { display: block; margin-bottom: 2px; font-family: var(--serif); font-weight: 400; font-size: 1.2rem; color: var(--cream); }
+.ga-qr__text a { color: var(--champ-l); }
+html.ga-phone .ga-qr { display: none; }
+@media (max-width: 719px) { .ga-qr { display: none; } }
+
+/* Pros: one quiet line to the pro join page */
+.ga-pro { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 10px; color: var(--text-2); font-size: .95rem; }
+.ga-pro__link { display: inline-flex; align-items: center; gap: 6px; color: var(--champ-l); font-weight: 600; text-decoration: none; }
+.ga-pro__link:hover { text-decoration: underline; }
+.ga-pro__link svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.ga-meta { margin-top: 26px; justify-content: center; }
