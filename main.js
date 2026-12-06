@@ -360,38 +360,60 @@ const STORE_LINKS = {
     select(0, false);
   });
 
-  /* ---------- Audience switch: pros first, clients one tap away ----------
-     The page leads with pros. "I'm a client" (or a link with ?for=clients, which the inline script in
-     index.html reads before the first paint) swaps the top section to the client version, moves the
-     For clients section up to sit right under it, renumbers the sections and opens the For clients tab
-     in How it works. The address keeps ?for=clients, so a copied link opens the same version. */
+  /* ---------- Audience switch: pros first, clients and shop owners one tap away ----------
+     The page leads with pros. "I'm a client" (or a link with ?for=clients) and "I own a shop" (or a link
+     with ?for=shops), which the inline script in index.html reads before the first paint, swap the top
+     section to that version. The client version moves For clients up to sit right under it; the shop
+     version moves For shops and Run your shop up instead. Then the sections are renumbered (only the
+     ones on show) and How it works opens its matching tab. The address keeps ?for=clients or ?for=shops,
+     so a copied link opens the same version; the pro version has no ?for. */
   const audSwitch = document.querySelector('[data-aud-switch]');
   if (audSwitch) {
     const hero = document.querySelector('.hero');
     const ribbon = document.querySelector('.ribbon');
     const switchSection = document.getElementById('switch');
     const clientsSection = document.getElementById('clients');
-    const proRule = document.querySelector('[data-pro-rule]') || switchSection; // the hairline under Switching, pro order only
+    const shopsSection = document.getElementById('shops');
+    const shopRun = document.getElementById('shop-run');
+    const proRule = document.querySelector('[data-pro-rule]') || switchSection; // the hairline before For clients, pro and shop order
     const audButtons = Array.from(audSwitch.querySelectorAll('[data-aud-set]'));
+    const FOR = { client: 'clients', shop: 'shops' };
+    const TAB = { pro: 'tab-pros', client: 'tab-clients', shop: 'tab-shops' };
 
     const setAud = (aud, tapped) => {
       const client = aud === 'client';
+      const shop = aud === 'shop';
       root.classList.toggle('aud-client', client);
+      root.classList.toggle('aud-shop', shop);
       audButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.audSet === aud)));
-      if (ribbon && switchSection && clientsSection) {
-        if (client) ribbon.after(clientsSection); else proRule.after(clientsSection);
-        // Between two hairlines in the pro order it is tight top and bottom; first in the client order, full
+      if (ribbon && switchSection && clientsSection && proRule) {
+        // Back to the pro order first, then move the chosen version's sections up under the ribbon
+        if (shopsSection) proRule.before(shopsSection);
+        if (shopRun && shopsSection) shopsSection.after(shopRun);
+        proRule.after(clientsSection);
+        if (client) ribbon.after(clientsSection);
+        if (shop && shopsSection) { ribbon.after(shopsSection); if (shopRun) shopsSection.after(shopRun); }
+        // Between two hairlines in the pro and shop order it is tight top and bottom; first in the client order, full
         clientsSection.classList.toggle('section--tight-top', !client);
         clientsSection.classList.toggle('section--tight-bottom', !client);
-        document.querySelectorAll('main .eyebrow__num').forEach((n, i) => { n.textContent = String(i + 1).padStart(2, '0'); });
+        // Number only the sections this version shows (Run your shop is shop-only). Read from the
+        // data-aud marks, not from the layout, so it is right even before the stylesheet has applied.
+        const onShow = (n) => {
+          const only = n.closest('[data-aud]');
+          const hide = n.closest('[data-aud-hide]');
+          return (!only || only.dataset.aud === aud) && (!hide || hide.dataset.audHide !== aud);
+        };
+        Array.from(document.querySelectorAll('main .eyebrow__num'))
+          .filter(onShow)
+          .forEach((n, i) => { n.textContent = String(i + 1).padStart(2, '0'); });
       }
-      const tab = document.getElementById(client ? 'tab-clients' : 'tab-pros');
+      const tab = document.getElementById(TAB[aud] || TAB.pro);
       if (tab && tab.getAttribute('aria-selected') !== 'true') tab.click();
       if (!tapped) return;
       if (hero) hero.classList.add('is-switched');
       try {
         const url = new URL(window.location.href);
-        if (client) url.searchParams.set('for', 'clients'); else url.searchParams.delete('for');
+        if (FOR[aud]) url.searchParams.set('for', FOR[aud]); else url.searchParams.delete('for');
         window.history.replaceState(window.history.state, '', url);
       } catch (e) { /* the address just stays as it was */ }
     };
@@ -400,6 +422,7 @@ const STORE_LINKS = {
       if (b.getAttribute('aria-pressed') !== 'true') setAud(b.dataset.audSet, true);
     }));
     if (root.classList.contains('aud-client')) setAud('client', false);
+    else if (root.classList.contains('aud-shop')) setAud('shop', false);
   }
 
   /* ---------- Scroll reveal + in-view Gold Reveal logos (not the docked header one) ---------- */

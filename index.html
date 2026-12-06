@@ -38,10 +38,10 @@
   <link rel="preload" href="assets/fonts/ibarra-real-nova-italic.woff2" as="font" type="font/woff2" crossorigin>
   <!-- Inter is no longer preloaded: body text uses the system font first (the app's own San Francisco on Apple devices); Inter loads only where there is none -->
   <link rel="preload" as="image" href="assets/mark.webp" type="image/webp">
-  <!-- aud-client: a link with ?for=clients opens the client version of the top section, set here so the pro version never flashes first -->
-  <script>document.documentElement.classList.add('js');try{if(/^clients?$/i.test(new URLSearchParams(location.search).get('for')||''))document.documentElement.classList.add('aud-client');}catch(e){}</script>
-  <link rel="stylesheet" href="styles.css?v=20261208a">
-  <script src="main.js?v=20261124-live" defer></script>
+  <!-- aud-client / aud-shop: a link with ?for=clients or ?for=shops opens that version of the page, set here so the pro version never flashes first -->
+  <script>document.documentElement.classList.add('js');try{var f=new URLSearchParams(location.search).get('for')||'';if(/^clients?$/i.test(f))document.documentElement.classList.add('aud-client');else if(/^shops?$/i.test(f))document.documentElement.classList.add('aud-shop');}catch(e){}</script>
+  <link rel="stylesheet" href="styles.css?v=20261208s">
+  <script src="main.js?v=20261208-shops" defer></script>
   <script src="calculator.js?v=20261111d" defer></script>
 
   <script type="application/ld+json">
@@ -189,20 +189,23 @@
         <p class="eyebrow hero__kicker intro" style="--d:1.15s" data-soon-only><span class="eyebrow__rule"></span>Launching soon across the US<span class="eyebrow__rule"></span></p>
         <p class="eyebrow hero__kicker intro" style="--d:1.15s" data-live-only hidden><span class="eyebrow__rule"></span>Now on iPhone and Android<span class="eyebrow__rule"></span></p>
 
-        <!-- Pros first. Everything marked data-aud="client" shows instead of data-aud="pro" when html has
-             .aud-client (this switch, or a ?for=clients link). main.js, Audience switch. -->
+        <!-- Pros first. Everything marked data-aud="client" (or "shop") shows instead of data-aud="pro" when html has
+             .aud-client or .aud-shop (this switch, or a ?for=clients or ?for=shops link). main.js, Audience switch. -->
         <div class="aud intro" style="--d:.2s" role="group" aria-label="Show this page for" data-aud-switch>
           <button class="aud__opt" type="button" aria-pressed="true" data-aud-set="pro">I'm a pro</button>
           <button class="aud__opt" type="button" aria-pressed="false" data-aud-set="client">I'm a client</button>
+          <button class="aud__opt" type="button" aria-pressed="false" data-aud-set="shop">I own a shop</button>
         </div>
 
         <h1 class="display intro" id="hero-title" style="--d:.3s">
           <span class="hero__line" data-aud="pro">Your clients. <em>Your&nbsp;link.</em></span>
           <span class="hero__line" data-aud="client">Book the beauty pros <em>near&nbsp;you.</em></span>
+          <span class="hero__line" data-aud="shop">Your shop. <em>Your&nbsp;team.</em></span>
         </h1>
         <p class="lead intro" style="--d:.45s">
           <span class="hero__line" data-aud="pro">Built for barbers, hairstylists, nail and lash techs and more. Share one booking link, take deposits and get paid to your bank. No commission on your services.</span>
           <span class="hero__line" data-aud="client">Barbers, hairstylists, nail and lash techs, makeup artists and more. Find them, book them and message them, all in one app.</span>
+          <span class="hero__line" data-aud="shop">For barbershops, salons, nail salons, lash and brow bars, tattoo studios and spas. One page for your whole team, where clients book any pro, with card payments to your shop's own Stripe account.</span>
         </p>
 
         <div class="hero__ctas intro" style="--d:.6s">
@@ -268,15 +271,35 @@
               <img class="phone__screen" src="assets/app/book.webp" width="700" height="1521" alt="Booking: a month calendar with open days marked and the afternoon and evening times to pick from." loading="lazy" decoding="async">
             </div></div>
           </figure>
+          <!-- Shop version (Dec 5 2026), lazy too: the welcome screen with I own a shop, then a sample shop page
+               from the 1.2.1 store captures (Dark), its top and then its team and menu. The menu's three sample
+               prices are painted out of the file, as on the pro page picture, so no price is in any public file. -->
+          <figure class="phone p-left" data-parallax="0.08" data-aud="shop">
+            <div class="float float--b"><div class="phone__frame">
+              <img class="phone__screen" src="assets/app/welcome-light.webp" width="700" height="1521" alt="The BookNStyle welcome screen: Beauty, refined. Three choices: I'm a client, I'm a pro, and I own a shop." loading="lazy" decoding="async">
+            </div></div>
+          </figure>
+          <figure class="phone p-center" data-parallax="0.03" data-aud="shop">
+            <div class="float"><div class="phone__frame">
+              <img class="phone__screen" src="assets/app/shop-page-dark.webp" width="700" height="1521" alt="A shop page in BookNStyle: a hair salon's name and town, About the shop, and The team, where clients pick any available pro or a pro by name." loading="lazy" decoding="async">
+            </div></div>
+          </figure>
+          <figure class="phone p-right" data-parallax="0.08" data-aud="shop">
+            <div class="float float--c"><div class="phone__frame">
+              <img class="phone__screen" src="assets/app/shop-team-dark.webp" width="700" height="1521" alt="The same shop page further down: the team, then the shop's services with their times and descriptions." loading="lazy" decoding="async">
+            </div></div>
+          </figure>
           </div>
           <div class="hero__chips hero__chips--desk" aria-hidden="true">
             <div class="chip chip--a" data-parallax="0.14" data-aud="pro"><span class="chip__icon"><svg><use href="#i-percent"/></svg></span>No commission on your services</div>
             <div class="chip chip--b" data-parallax="0.18" data-aud="pro"><span class="chip__icon"><svg><use href="#i-link"/></svg></span>Clients book you through your link</div>
             <div class="chip chip--a" data-parallax="0.14" data-aud="client"><span class="chip__icon"><svg><use href="#i-star"/></svg></span>Reviews from completed appointments</div>
             <div class="chip chip--b" data-parallax="0.18" data-aud="client"><span class="chip__icon"><svg><use href="#i-refresh"/></svg></span>One free reschedule per booking</div>
+            <div class="chip chip--a" data-parallax="0.14" data-aud="shop"><span class="chip__icon"><svg><use href="#i-users"/></svg></span>Clients book any pro on your team</div>
+            <div class="chip chip--b" data-parallax="0.18" data-aud="shop"><span class="chip__icon"><svg><use href="#i-list"/></svg></span>Each pro sets their own prices</div>
           </div>
           <div class="hero__fade" aria-hidden="true"></div>
-          <p class="sample-note hero__note--desk">Sample profiles shown</p>
+          <p class="sample-note hero__note--desk"><span data-aud="pro">Sample profiles shown</span><span data-aud="client">Sample profiles shown</span><span data-aud="shop">Sample shop shown</span></p>
         </div>
         <!-- Phones only: the two labels move under the phones so they never cover a screen -->
         <div class="hero__chips hero__chips--phone" aria-hidden="true">
@@ -284,8 +307,10 @@
           <div class="chip" data-aud="pro"><span class="chip__icon"><svg><use href="#i-link"/></svg></span>Clients book you through your link</div>
           <div class="chip" data-aud="client"><span class="chip__icon"><svg><use href="#i-star"/></svg></span>Reviews from completed appointments</div>
           <div class="chip" data-aud="client"><span class="chip__icon"><svg><use href="#i-refresh"/></svg></span>One free reschedule per booking</div>
+          <div class="chip" data-aud="shop"><span class="chip__icon"><svg><use href="#i-users"/></svg></span>Clients book any pro on your team</div>
+          <div class="chip" data-aud="shop"><span class="chip__icon"><svg><use href="#i-list"/></svg></span>Each pro sets their own prices</div>
         </div>
-        <p class="sample-note hero__note--phone">Sample profiles shown</p>
+        <p class="sample-note hero__note--phone"><span data-aud="pro">Sample profiles shown</span><span data-aud="client">Sample profiles shown</span><span data-aud="shop">Sample shop shown</span></p>
       </div>
     </section>
 
@@ -315,7 +340,7 @@
       <div class="container">
         <div class="chapter">
           <div class="chapter__head">
-            <p class="eyebrow reveal"><span class="eyebrow__num">01</span><span class="eyebrow__rule"></span>For pros</p>
+            <p class="eyebrow reveal"><span class="eyebrow__num">01</span><span class="eyebrow__rule"></span><span data-aud-hide="shop">For pros</span><span data-aud="shop">For independent pros</span></p>
             <h2 class="title reveal" id="pros-title" style="--d:.06s">Your fees stay <em>yours.</em></h2>
             <!-- Replaces "Keep 100% of your fees*" and its footnote: the processing note now sits in the line itself. -->
             <p class="lead reveal" style="--d:.12s">No commission on your services. Card payments carry standard processing; cash is all yours.</p>
@@ -536,7 +561,8 @@
             <p class="eyebrow reveal"><span class="eyebrow__num">03</span><span class="eyebrow__rule"></span>For salons and shops</p>
             <h2 class="title reveal" id="shops-title" style="--d:.06s">One page for <em>your whole team.</em></h2>
             <p class="lead reveal" style="--d:.12s">Your shop gets its own page and booking link. Clients book any pro on your team, and every booking lands in one place.</p>
-            <ul class="glass-list reveal" style="--d:.16s" role="list">
+            <!-- The shop version shows these four (and more) as Run your shop, right below, so it hides them here -->
+            <ul class="glass-list reveal" style="--d:.16s" role="list" data-aud-hide="shop">
               <li><span class="glass-list__icon" aria-hidden="true"><svg><use href="#i-qr"/></svg></span><span><b>Invite your pros</b>Send a link or show a QR code. Each pro sets their own price.</span></li>
               <li><span class="glass-list__icon" aria-hidden="true"><svg><use href="#i-list"/></svg></span><span><b>One menu, one set of hours</b>Your services, hours and policy, the same for the whole shop.</span></li>
               <li><span class="glass-list__icon" aria-hidden="true"><svg><use href="#i-card"/></svg></span><span><b>Paid to your shop</b>Card payments go to your shop's own Stripe account.</span></li>
@@ -549,7 +575,8 @@
           </div>
           <div class="chapter__visual reveal">
             <div class="solo">
-              <figure class="phone p-solo">
+              <!-- The shop version already shows this screen in the hero, so it hides here (no repeat) -->
+              <figure class="phone p-solo" data-aud-hide="shop">
                 <div class="float"><div class="phone__frame">
                   <img class="phone__screen" src="assets/app/welcome-light.webp" width="700" height="1521" alt="The BookNStyle welcome screen: Beauty, refined. Three choices: I'm a client, I'm a pro, and I own a shop." loading="lazy" decoding="async">
                 </div></div>
@@ -565,8 +592,42 @@
       </div>
     </section>
 
-    <!-- Pro order only: in the client order For clients moves up and this line hides -->
-    <hr class="hairline" data-aud="pro" data-pro-rule>
+    <!-- ============ RUN YOUR SHOP (shop version only, Dec 5 2026) ============ -->
+    <!-- Shown only with html.aud-shop, right under For shops. Every line is something the app does today
+         (iPhone 1.2 and 1.2.1): words from the Shop plan screen, shop setup, the team, pay and report screens
+         and the Shop Terms. No prices, no booking fee, nothing that is not built yet. -->
+    <section class="section section--ink shop-run" id="shop-run" aria-labelledby="shop-run-title" data-aud="shop">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <div>
+            <p class="eyebrow reveal"><span class="eyebrow__num">02</span><span class="eyebrow__rule"></span>For shop owners</p>
+            <h2 class="title reveal" id="shop-run-title" style="--d:.06s">Run your shop <em>in one app.</em></h2>
+          </div>
+          <p class="lead reveal" style="--d:.12s">Your menu, hours and policy, your team's bookings, and a clear record of what to pay each pro. Each pro keeps control of their own prices and hours.</p>
+        </div>
+
+        <ul class="rows rows--3" id="shop-tools" role="list" aria-label="Tools for shop owners">
+          <li class="row reveal"><span class="row__icon" aria-hidden="true"><svg><use href="#i-users"/></svg></span><h3>Invite your team</h3><p>Send each pro a link or show a QR code. They read what joining means and agree in the app.</p></li>
+          <li class="row reveal" style="--d:.06s"><span class="row__icon" aria-hidden="true"><svg><use href="#i-list"/></svg></span><h3>One menu for the shop</h3><p>You set the services and their times. Each pro picks the ones they offer and sets their own price.</p></li>
+          <li class="row reveal" style="--d:.12s"><span class="row__icon" aria-hidden="true"><svg><use href="#i-calendar"/></svg></span><h3>Shop hours, their hours</h3><p>Set your shop hours. Each pro sets their own hours inside them, and clients book times inside both.</p></li>
+          <li class="row reveal"><span class="row__icon" aria-hidden="true"><svg><use href="#i-shield"/></svg></span><h3>One policy, optional deposits</h3><p>Clients agree to your shop's policy before they book. Add a deposit, a set amount or a percentage, if you like.</p></li>
+          <li class="row reveal" style="--d:.06s"><span class="row__icon" aria-hidden="true"><svg><use href="#i-card"/></svg></span><h3>Paid to your shop</h3><p>Card payments go to your shop's own Stripe account. Tips always belong to the pro.</p></li>
+          <li class="row reveal" style="--d:.12s"><span class="row__icon" aria-hidden="true"><svg><use href="#i-clipboard"/></svg></span><h3>Pay agreements and reports</h3><p>Send each pro a pay agreement to accept in the app. The split report shows what to pay each pro, with a download for payroll.</p></li>
+        </ul>
+        <!-- The other three, one tap away, as on For pros -->
+        <details class="tools-more">
+          <summary><span class="btn__long">All shop tools</span><span class="btn__short">Shop tools</span><svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <ul class="rows rows--3" role="list" aria-label="More tools for shop owners">
+            <li class="row"><span class="row__icon" aria-hidden="true"><svg><use href="#i-link"/></svg></span><h3>A link for every pro</h3><p>Each pro on your team gets their own link to their services at your shop, ready for their bio.</p></li>
+            <li class="row"><span class="row__icon" aria-hidden="true"><svg><use href="#i-bell"/></svg></span><h3>Team bookings</h3><p>Your team's bookings in one place, and each pro sees their own.</p></li>
+            <li class="row"><span class="row__icon" aria-hidden="true"><svg><use href="#i-star"/></svg></span><h3>A Founding badge</h3><p>Shops set up before March 23, 2027 show a Founding badge, such as Founding Salon or Founding Barbershop.</p></li>
+          </ul>
+        </details>
+      </div>
+    </section>
+
+    <!-- Pro and shop order: in the client order For clients moves up and this line hides -->
+    <hr class="hairline" data-aud-hide="client" data-pro-rule>
 
     <!-- ============ 04 FOR CLIENTS (moves up to 01 in the client version: main.js, Audience switch) ============ -->
     <section class="section section--deep section--tight-top section--tight-bottom" id="clients" aria-labelledby="clients-title">
@@ -674,6 +735,7 @@
           <div class="tabs__list reveal" role="tablist" aria-label="How it works">
             <button class="tab" type="button" role="tab" id="tab-pros" aria-controls="panel-pros" aria-selected="true">For pros</button>
             <button class="tab" type="button" role="tab" id="tab-clients" aria-controls="panel-clients" aria-selected="false" tabindex="-1">For clients</button>
+            <button class="tab" type="button" role="tab" id="tab-shops" aria-controls="panel-shops" aria-selected="false" tabindex="-1">For shops</button>
           </div>
           <div class="tabpanel" role="tabpanel" id="panel-pros" aria-labelledby="tab-pros" tabindex="0">
             <h3 class="tabpanel__title">For pros</h3>
@@ -689,6 +751,14 @@
               <li class="step"><span class="step__num" aria-hidden="true">01</span><h4>Find your pro</h4><p>Browse by category or search by name or city. Look through portfolios and reviews before you choose.</p></li>
               <li class="step"><span class="step__num" aria-hidden="true">02</span><h4>Book a time</h4><p>Pick a service and an open time. Pay by card in the app or in person, depending on the pro.</p></li>
               <li class="step"><span class="step__num" aria-hidden="true">03</span><h4>Show up, get styled</h4><p>Get reminders, message your pro, and reschedule once for free if your plans change.</p></li>
+            </ol>
+          </div>
+          <div class="tabpanel" role="tabpanel" id="panel-shops" aria-labelledby="tab-shops" tabindex="0" hidden>
+            <h3 class="tabpanel__title">For shops</h3>
+            <ol class="steps" role="list">
+              <li class="step"><span class="step__num" aria-hidden="true">01</span><h4>Set up your shop</h4><p>Add your shop, your hours and policy, and your menu. Each step saves as you go.</p></li>
+              <li class="step"><span class="step__num" aria-hidden="true">02</span><h4>Invite your team</h4><p>Send each pro a link or QR code. They choose their services from your menu and set their own prices and hours.</p></li>
+              <li class="step"><span class="step__num" aria-hidden="true">03</span><h4>Open your shop page</h4><p>Connect your shop's Stripe account, choose your Shop plan and open your page. Clients book any pro on your team.</p></li>
             </ol>
           </div>
         </div>
@@ -727,6 +797,35 @@
           <p class="reveal" style="--d:.12s">Still wondering about something? Email <a class="u-email" href="mailto:support@booknstyle.com">support<wbr>@booknstyle.<wbr>com</a> or visit our <a href="https://legal.booknstyle.com/support/">support page</a>.</p>
         </div>
         <div class="faq__list reveal">
+          <!-- Shop version only (data-aud="shop"): the shop owner's questions come first -->
+          <details class="faq__item" name="faq" data-aud="shop">
+            <summary>I own a shop. How do I get started?<span class="faq__icon" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary>
+            <div class="faq__answer"><p>Download BookNStyle and tap I own a shop. Setup is seven short steps: your account, your shop, hours and policy, your menu, the Shop Terms, your team, then getting paid and opening. Each step saves as you go, so you can stop and come back.</p></div>
+          </details>
+          <details class="faq__item" name="faq" data-aud="shop">
+            <summary>Who sets the prices and hours?<span class="faq__icon" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary>
+            <div class="faq__answer"><p>You set the shop's menu, hours and policy. Each pro on your team chooses the services they offer, sets their own price for each, and sets their own hours inside your shop hours. You see them all, and only the pro can change their own.</p></div>
+          </details>
+          <details class="faq__item" name="faq" data-aud="shop">
+            <summary>How do payments and tips work?<span class="faq__icon" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary>
+            <div class="faq__answer"><p>Shop bookings are paid by card, and card payments go to your shop's own Stripe account. Tips always belong to the pro: a tip goes straight to the pro's own Stripe account once they set one up, and otherwise shows in your report as a tip to pass on in full.</p></div>
+          </details>
+          <details class="faq__item" name="faq" data-aud="shop">
+            <summary>How do I pay my team?<span class="faq__icon" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary>
+            <div class="faq__answer"><p>Your way, as you do today: BookNStyle never moves money between your shop and your team. Send each pro a pay agreement to accept in the app, and the split report shows what to pay each pro, with a download for payroll.</p></div>
+          </details>
+          <details class="faq__item" name="faq" data-aud="shop">
+            <summary>Can I take clients myself?<span class="faq__icon" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary>
+            <div class="faq__answer"><p>Yes. Choose the services you offer from your menu and set your own prices. You take a seat on your plan, like every pro who works there.</p></div>
+          </details>
+          <details class="faq__item" name="faq" data-aud="shop">
+            <summary>What does a shop need to open?<span class="faq__icon" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary>
+            <div class="faq__answer"><p>Everything is in setup: your hours and menu, at least one pro on your team offering a service, the Shop Terms, your shop's own Stripe account and a Shop plan. The plan is sized to your team, with a seat for each pro (you too, if you take clients), and you see each size and its price before you choose. Some states also ask for your shop's license number.</p></div>
+          </details>
+          <details class="faq__item" name="faq" data-aud="shop">
+            <summary>Where can my shop open?<span class="faq__icon" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary>
+            <div class="faq__answer"><p>In most of the US. A few places can't open shops yet, New York City among them. If yours is one, the app tells you during setup.</p></div>
+          </details>
           <details class="faq__item" name="faq">
             <summary>How do I book an appointment?<span class="faq__icon" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary>
             <div class="faq__answer"><p>Download BookNStyle, find a pro by category, name or city, then choose a service and an open time. You'll get a confirmation and reminders in the app.</p></div>
@@ -739,7 +838,8 @@
             <summary>Can I reschedule or cancel?<span class="faq__icon" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary>
             <div class="faq__answer"><p>Yes. Every booking includes one free reschedule, up to your pro's reschedule cutoff. You can also cancel from the app; each pro sets their own cancellation policy.</p></div>
           </details>
-          <details class="faq__item" name="faq">
+          <!-- Independent pros only: on a shop team, card payments go to the shop, so the shop version hides this one -->
+          <details class="faq__item" name="faq" data-aud-hide="shop">
             <summary>How do pros get paid?<span class="faq__icon" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary>
             <div class="faq__answer"><p>Card payments pay out automatically to the pro's bank account through Stripe. Cash payments are made in person and are 100% theirs. BookNStyle takes no commission on their services.</p></div>
           </details>
@@ -798,6 +898,7 @@
               <img src="assets/badge-googleplay.png" width="273" height="85" alt="" loading="lazy">
             </span>
           </div>
+          <p class="shops__hint finale__shop" data-aud="shop">Then tap <b>I own a shop</b>.</p>
           <div class="finale__ctas">
             <a class="btn btn--gold" href="waitlist/" data-soon-only>Join the waitlist<svg class="btn__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
             <p class="finale__follow">Follow BookNStyle</p>

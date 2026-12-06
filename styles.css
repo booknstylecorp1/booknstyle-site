@@ -479,9 +479,12 @@ a.store-badge:hover { transform: translateY(-2px); }
 .hero .gr--hero { --h: clamp(54px, 2vw + 44px, 74px); margin-bottom: clamp(14px, 1.4vw, 20px); }
 .hero__kicker { margin-bottom: clamp(14px, 1.3vw, 18px); }
 
-/* Audience switch: pros first, clients one tap away (main.js, Audience switch). The pro version
-   shows by default; html.aud-client (a tap here, or a ?for=clients link) shows the client version. */
-html:not(.aud-client) [data-aud="client"], html.aud-client [data-aud="pro"] { display: none !important; }
+/* Audience switch: pros first, clients and shop owners one tap away (main.js, Audience switch). The pro
+   version shows by default; html.aud-client or html.aud-shop (a tap here, or a ?for=clients or ?for=shops
+   link) shows that version. data-aud-hide="client" (or "shop") hides an element in that version only. */
+html:not(.aud-client) [data-aud="client"], html:not(.aud-shop) [data-aud="shop"],
+html.aud-client [data-aud="pro"], html.aud-shop [data-aud="pro"],
+html.aud-client [data-aud-hide="client"], html.aud-shop [data-aud-hide="shop"] { display: none !important; }
 .hero__line { display: block; }
 .aud {
   position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; padding: 4px; margin-bottom: clamp(18px, 1.6vw, 24px);
@@ -1624,3 +1627,44 @@ html:not(.js) .calc { display: none; }
 .wl-unsub .social { margin-top: 10px; }
 /* The support address stays on one line from 360 px up (Chrome breaks at its <wbr> marks even with nowrap) */
 @media (min-width: 360px) { .u-email { display: inline-block; } }
+
+/* ---- 25.11 The shop owner version (Dec 5 2026, owner: "I own a shop" as a third choice) ----
+   The switch and the How it works tabs hold three choices in three equal columns, so the gold pill
+   moves by its own width with no measuring (and is in place at first paint, before main.js runs). */
+.aud { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.aud::before { width: calc((100% - 8px) / 3); }
+html.aud-shop .aud::before { transform: translateX(200%); }
+html.aud-shop .aud__opt[data-aud-set="shop"] { color: var(--ink-text); }
+html.aud-shop .aud__opt[data-aud-set="pro"] { color: var(--text-2); }
+html.aud-shop .aud__opt[data-aud-set="pro"]:hover { color: var(--text); }
+.aud__opt { padding-inline: 20px; }
+.tabs__list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tabs__list::before { width: calc((100% - 10px) / 3); }
+.tab { padding-inline: 26px; }
+/* Phones: three choices on one line down to 320 px wide (smaller type and side padding, never a wrap) */
+@media (max-width: 479px) {
+  .aud__opt { padding-inline: 12px; font-size: .84rem; letter-spacing: 0; }
+  .tab { padding-inline: 14px; font-size: .86rem; }
+}
+@media (max-width: 379px) {
+  .aud__opt { padding-inline: 6px; font-size: .8rem; }
+  .tab { padding-inline: 8px; font-size: .82rem; }
+}
+@media (max-width: 339px) { .aud__opt { font-size: .77rem; } }
+@media (max-width: 299px) {
+  .aud__opt, .tab { padding-inline: 4px; font-size: .74rem; }
+}
+/* Very narrow windows: one above the other, as before, now three high */
+@media (max-width: 239px) {
+  .aud, .tabs__list { grid-template-columns: minmax(0, 1fr); }
+  .aud::before { width: auto; height: calc((100% - 8px) / 3); }
+  html.aud-client .aud::before { transform: translateY(100%); }
+  html.aud-shop .aud::before { transform: translateY(200%); }
+  .tabs__list::before { width: auto; height: calc((100% - 10px) / 3); }
+}
+/* The last card's line for shop owners, under the store badges */
+.finale__shop { margin-top: 14px; text-align: center; }
+/* The shop version shows the welcome screen in the hero, so For shops hides its phone (no repeat)
+   and keeps only the shop's link card, in the flow and centred */
+html.aud-shop #shops .solo { height: auto; display: grid; justify-items: center; }
+html.aud-shop #shops .solo__card { position: relative; left: auto; top: auto; translate: none; margin-inline: auto; }
