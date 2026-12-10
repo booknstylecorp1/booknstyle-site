@@ -26,6 +26,7 @@
   const yearEl = el('year');
   const heldEl = el('held');
   const liveEl = el('live');
+  const soloEl = picker.querySelector('[data-plan-solo]');
   const dollars = (n) => '$' + n.toLocaleString('en-US');
 
   // The smallest plan with at least that many seats (1 or 2 chairs is Shop 2, 7 or 8 is Shop 8).
@@ -40,6 +41,7 @@
     monthEl.textContent = dollars(t.month);
     yearEl.textContent = dollars(t.year);
     heldEl.hidden = !t.held;
+    if (soloEl) soloEl.hidden = chairs !== 1;
     root.dataset.chairs = String(chairs);
     if (!announce) return;
     // Read aloud once the choice settles, so arrowing through the chairs isn't talked over.
@@ -47,7 +49,8 @@
     timer = setTimeout(() => {
       liveEl.textContent = chairs + (chairs === 1 ? ' chair: ' : ' chairs: ') + 'Shop ' + t.seats + ', up to ' + t.seats +
         ' chairs. ' + dollars(t.month) + ' a month, or ' + dollars(t.year) + ' a year' +
-        (t.held ? '. Yearly billing coming soon.' : '.');
+        (t.held ? '. Yearly billing coming soon.' : '.') +
+        (chairs === 1 ? ' Working alone? BookNStyle Pro is $20 a month.' : '');
     }, 350);
   };
 

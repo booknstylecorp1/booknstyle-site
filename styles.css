@@ -1728,7 +1728,10 @@ html.aud-shop #shops .solo__card { position: relative; left: auto; top: auto; tr
 @media (min-width: 880px) {
   /* The picker and its result side by side, their labels on one line and the chair buttons level with the price tiles */
   .plan--shop.plan--ready .plan__body { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(32px, 4vw, 64px); row-gap: 16px; align-items: start; }
-  .plan--shop.plan--ready .plan__fine { grid-column: 2; }
+  .plan--shop.plan--ready .plan__body { align-content: start; }
+  .plan--shop.plan--ready .chairs { grid-column: 1; grid-row: 1 / span 2; }
+  .plan--shop.plan--ready .plan__result { grid-column: 2; grid-row: 1; }
+  .plan--shop.plan--ready .plan__fine { grid-column: 2; grid-row: 2; }
   .plan--ready .chairs__legend, .plan--ready .plan__tier { line-height: 36px; min-height: 36px; }
   .plan--ready .plan__tier strong { line-height: 1; }
   .plan--ready .plan__result { gap: 12px; }
@@ -1772,3 +1775,8 @@ html.aud-shop #shops .solo__card { position: relative; left: auto; top: auto; tr
   .plan__table thead th { font-size: .6rem; letter-spacing: .04em; }
   .plan__soon { font-size: .68rem; }
 }
+/* Under the chair picker: where plans start, and for 1 chair, a pointer to the Pro plan (owner Dec 10 2026) */
+.chairs__note { margin-top: 12px; color: var(--text-3); font-size: .9rem; line-height: 1.5; }
+.chairs__solo { margin-top: 6px; color: var(--text-2); font-size: .95rem; line-height: 1.5; }
+.chairs__solo a { display: inline-block; padding-block: 13px; margin-block: -13px; color: var(--champ-l); text-decoration: underline; text-decoration-color: rgba(223, 185, 144, .45); text-underline-offset: 3px; }
+.chairs__solo a:hover { text-decoration-color: var(--champ-l); }
