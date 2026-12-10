@@ -1668,3 +1668,107 @@ html.aud-shop .aud__opt[data-aud-set="pro"]:hover { color: var(--text); }
    and keeps only the shop's link card, in the flow and centred */
 html.aud-shop #shops .solo { height: auto; display: grid; justify-items: center; }
 html.aud-shop #shops .solo__card { position: relative; left: auto; top: auto; translate: none; margin-inline: auto; }
+
+/* ==========================================================================
+   26. Plan prices (owner, Dec 10 2026): the Pro plan card in For pros (#pro-plan)
+   and the Shop plan's chair picker in For shops (#shop-plan). The same card as
+   the calculator, plain glass price tiles, champagne only on the chosen part.
+   Every control is at least 48px to tap. Without JavaScript the Shop plan shows
+   its table (prices.js swaps in the picker).
+   ========================================================================== */
+.plan { margin-top: clamp(3.25rem, 2rem + 4vw, 6rem); scroll-margin-top: 88px; }
+.plan__card {
+  position: relative; display: grid; gap: clamp(22px, 1rem + 2vw, 40px); align-items: center;
+  padding: clamp(22px, 1.4rem + 2.2vw, 56px); border-radius: var(--radius-lg);
+  border: 1px solid rgba(223, 185, 144, .34);
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(200, 149, 106, .14), rgba(200, 149, 106, 0) 55%),
+    linear-gradient(165deg, rgba(29, 32, 56, .9), rgba(10, 11, 17, .72) 70%);
+  box-shadow: 0 40px 80px -48px rgba(0, 0, 0, .9), inset 0 1px 0 rgba(245, 244, 238, .05);
+}
+.plan__head { min-width: 0; max-width: 34em; }
+.plan__badge {
+  display: inline-flex; align-items: center; gap: 8px; margin-bottom: 14px; padding: 6px 14px; border-radius: 999px;
+  background: var(--app-accent-soft); box-shadow: inset 0 0 0 1px rgba(236, 200, 160, .3);
+  color: var(--champ-l); font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+}
+.plan__badge svg { width: 10px; height: 10px; fill: var(--champ-l); flex: none; }
+.plan__title { font-family: var(--serif); font-weight: 400; font-size: clamp(1.85rem, 1.3rem + 2.1vw, 3.1rem); line-height: 1.08; letter-spacing: -.015em; color: var(--cream); text-wrap: balance; }
+.plan__title em { font-style: italic; background: var(--grad-gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .06em; }
+.plan__lead { margin-top: 14px; color: var(--text-2); font-size: clamp(.98rem, .92rem + .22vw, 1.1rem); line-height: 1.55; text-wrap: pretty; }
+.plan__fine { color: var(--text-3); font-size: .9rem; line-height: 1.5; }
+
+/* Price tiles: glass, one row of two (one above the other on narrow phones) */
+.plan__prices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; min-width: 0; }
+.price {
+  display: grid; align-content: start; gap: 6px; min-width: 0; padding: 18px 20px; border-radius: var(--r-xl);
+  background: var(--glass-fill); box-shadow: inset 0 0 0 1px var(--glass-edge), var(--glass-hi);
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+}
+.price--best { background: linear-gradient(160deg, rgba(200, 149, 106, .16), rgba(200, 149, 106, .04)); box-shadow: inset 0 0 0 1px rgba(236, 200, 160, .42), var(--glass-hi); }
+.price__label { font-size: .7rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; color: var(--champ); }
+.price__amount { color: var(--text-2); font-size: 1rem; line-height: 1.2; }
+.price__amount strong { display: block; font-family: var(--serif); font-weight: 400; font-size: clamp(2.2rem, 1.7rem + 1.6vw, 3rem); line-height: 1.05; color: var(--cream); font-variant-numeric: lining-nums tabular-nums; }
+.price__save { justify-self: start; margin-top: 4px; padding: 3px 10px; border-radius: 999px; background: var(--grad-gold); color: var(--ink-text); font-size: .8rem; font-weight: 700; }
+.price__note { color: var(--text-3); font-size: .85rem; line-height: 1.45; }
+@media (min-width: 880px) {
+  /* Heading on the left, prices on the right with the tax line right under them */
+  .plan:not(.plan--shop) .plan__card { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); row-gap: 16px; }
+  .plan:not(.plan--shop) .plan__head { grid-column: 1; grid-row: 1 / span 2; align-self: center; }
+  .plan:not(.plan--shop) .plan__prices { grid-column: 2; grid-row: 1; }
+  .plan:not(.plan--shop) .plan__fine { grid-column: 2; grid-row: 2; }
+}
+@media (max-width: 419px) {
+  .plan__prices { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* The Shop plan: the chair picker beside its result on wide screens, above it on phones */
+.plan--shop .plan__card { align-items: start; }
+.plan__body { display: grid; gap: 24px; min-width: 0; }
+@media (min-width: 880px) {
+  /* The picker and its result side by side, their labels on one line and the chair buttons level with the price tiles */
+  .plan--shop.plan--ready .plan__body { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(32px, 4vw, 64px); row-gap: 16px; align-items: start; }
+  .plan--shop.plan--ready .plan__fine { grid-column: 2; }
+  .plan--ready .chairs__legend, .plan--ready .plan__tier { line-height: 36px; min-height: 36px; }
+  .plan--ready .plan__tier strong { line-height: 1; }
+  .plan--ready .plan__result { gap: 12px; }
+  .plan--ready .chairs__opt span { min-height: 64px; }
+}
+.chairs { min-width: 0; margin: 0; padding: 0; border: 0; }
+.chairs__legend { padding: 0; margin-bottom: 12px; font-size: .9rem; font-weight: 500; color: var(--text-2); }
+.chairs__grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.chairs__opt { position: relative; display: block; min-width: 0; cursor: pointer; }
+.chairs__opt input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.chairs__opt span {
+  display: grid; place-items: center; min-height: 52px; border-radius: 14px;
+  background: rgba(10, 11, 17, .55); border: 1px solid rgba(245, 244, 238, .14);
+  color: var(--text); font-size: 1.125rem; font-weight: 600; font-variant-numeric: tabular-nums;
+  transition: border-color .3s, background-color .3s, color .3s, box-shadow .3s;
+}
+.chairs__opt:hover span { border-color: rgba(223, 185, 144, .38); }
+.chairs__opt input:checked + span { background: var(--grad-gold); border-color: transparent; color: var(--ink-text); box-shadow: 0 8px 22px -10px rgba(200, 149, 106, .6); }
+.chairs__opt input:focus-visible + span { outline: 2px solid var(--champ-l); outline-offset: 3px; }
+.plan__result { display: grid; gap: 14px; min-width: 0; }
+.plan__tier { color: var(--text-2); font-size: 1.05rem; line-height: 1.4; }
+.plan__tier strong { font-family: var(--serif); font-weight: 400; font-size: 1.5rem; color: var(--champ-l); }
+
+/* Without JavaScript: the full table */
+.plan__tablewrap { min-width: 0; overflow-x: auto; }
+.plan__table { width: 100%; border-collapse: collapse; font-size: .95rem; font-variant-numeric: tabular-nums; }
+.plan__table th, .plan__table td { padding: 12px 10px; text-align: left; border-bottom: 1px solid var(--line-soft); color: var(--text-2); }
+.plan__table thead th { font-size: .7rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; color: var(--champ); }
+.plan__table tbody th { color: var(--cream); font-weight: 600; }
+@media (max-width: 479px) {
+  .plan__table { font-size: .85rem; }
+  .plan__table th, .plan__table td { padding: 10px 6px; }
+}
+.plan__table td, .plan__table thead th { white-space: nowrap; }
+.plan__soon { display: block; color: var(--text-3); font-size: .8rem; white-space: nowrap; }
+/* Narrow phones (down to 320 px): the table fits without sideways scroll */
+@media (max-width: 429px) {
+  .plan__table { font-size: .78rem; }
+  .plan__table th, .plan__table td { padding: 9px 2px; }
+  .plan__table tr > :first-child { padding-left: 0; }
+  .plan__table thead th { font-size: .6rem; letter-spacing: .04em; }
+  .plan__soon { font-size: .68rem; }
+}

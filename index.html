@@ -40,9 +40,10 @@
   <link rel="preload" as="image" href="assets/mark.webp" type="image/webp">
   <!-- aud-client / aud-shop: a link with ?for=clients or ?for=shops opens that version of the page, set here so the pro version never flashes first -->
   <script>document.documentElement.classList.add('js');try{var f=new URLSearchParams(location.search).get('for')||'';if(/^clients?$/i.test(f))document.documentElement.classList.add('aud-client');else if(/^shops?$/i.test(f))document.documentElement.classList.add('aud-shop');}catch(e){}</script>
-  <link rel="stylesheet" href="styles.css?v=20261208s">
+  <link rel="stylesheet" href="styles.css?v=20261210b">
   <script src="main.js?v=20261208-shops" defer></script>
   <script src="calculator.js?v=20261111d" defer></script>
+  <script src="prices.js?v=20261210b" defer></script>
 
   <script type="application/ld+json">
   {
@@ -496,6 +497,32 @@
             </div>
           </div>
         </section>
+
+        <!-- The Pro plan's website price (owner approved Dec 10 2026). Same as lib/legal.ts: $20 a month or
+             $216 a year (10%, $24 less than twelve months), plus tax, one free month. The iPhone app's
+             App Store prices differ and are never shown on this site. -->
+        <section class="plan reveal" id="pro-plan" aria-labelledby="pro-plan-title">
+          <div class="plan__card">
+            <div class="plan__head">
+              <p class="plan__badge"><svg aria-hidden="true"><use href="#spark"/></svg>First month free for new pros</p>
+              <h3 class="plan__title" id="pro-plan-title">BookNStyle <em>Pro</em></h3>
+              <p class="plan__lead">Every pro tool on this page, in one plan.</p>
+            </div>
+            <ul class="plan__prices" role="list" aria-label="Pro plan prices">
+              <li class="price">
+                <span class="price__label">Monthly</span>
+                <span class="price__amount"><strong>$20</strong> a month</span>
+              </li>
+              <li class="price price--best">
+                <span class="price__label">Yearly</span>
+                <span class="price__amount"><strong>$216</strong> a year</span>
+                <span class="price__save">Save $24 (10%)</span>
+                <span class="price__note">vs $240 billed monthly</span>
+              </li>
+            </ul>
+            <p class="plan__fine">Plus applicable tax.</p>
+          </div>
+        </section>
       </div>
     </section>
 
@@ -551,7 +578,7 @@
 
 
     <!-- ============ 03 FOR SHOPS (new Dec 5 2026; shops are open to everyone since Dec 4) ============ -->
-    <!-- Words from the app's Shop plan screen and the pro guide. No prices, no fee. Sits before the pro-order hairline,
+    <!-- Words from the app's Shop plan screen and the pro guide. No booking fee. The Shop plan's prices (Dec 10 2026) sit at the end. Sits before the pro-order hairline,
          so the Audience switch (main.js) still moves For clients the same way. -->
     <section class="section section--navy shops grain" id="shops" aria-labelledby="shops-title">
       <div class="shops__glow" aria-hidden="true"></div>
@@ -589,6 +616,69 @@
             <p class="sample-note">Sample link shown</p>
           </div>
         </div>
+
+        <!-- The Shop plan's website prices (owner approved Dec 10 2026), from supabase/functions/_shared/shopBilling.ts
+             (SHOP_PLAN_PRICE_CENTS; no free month, tax on top). The table is the one source: prices.js reads its rows
+             to run the chair picker, and shows the table instead when JavaScript is off.
+             data-held: annual Shop 6, 8 and 10 are held until Apple grants the higher price points (shopBilling.ts
+             DEFAULT_ANNUAL_HELD, platform setting shop_plan_annual_held). Once they open, remove data-held and
+             the "Coming soon" words from those three rows. -->
+        <section class="plan plan--shop reveal" id="shop-plan" aria-labelledby="shop-plan-title" data-shop-plan>
+          <div class="plan__card">
+            <div class="plan__head">
+              <h3 class="plan__title" id="shop-plan-title"><em>Shop</em> plan</h3>
+              <p class="plan__lead">Count one chair for every pro who takes clients. Include yourself if you do too.</p>
+            </div>
+            <div class="plan__body">
+              <fieldset class="chairs" data-plan-picker hidden>
+                <legend class="chairs__legend">How many chairs?</legend>
+                <div class="chairs__grid">
+                  <label class="chairs__opt"><input type="radio" name="shop-chairs" value="1" aria-label="1 chair" checked><span aria-hidden="true">1</span></label>
+                  <label class="chairs__opt"><input type="radio" name="shop-chairs" value="2" aria-label="2 chairs"><span aria-hidden="true">2</span></label>
+                  <label class="chairs__opt"><input type="radio" name="shop-chairs" value="3" aria-label="3 chairs"><span aria-hidden="true">3</span></label>
+                  <label class="chairs__opt"><input type="radio" name="shop-chairs" value="4" aria-label="4 chairs"><span aria-hidden="true">4</span></label>
+                  <label class="chairs__opt"><input type="radio" name="shop-chairs" value="5" aria-label="5 chairs"><span aria-hidden="true">5</span></label>
+                  <label class="chairs__opt"><input type="radio" name="shop-chairs" value="6" aria-label="6 chairs"><span aria-hidden="true">6</span></label>
+                  <label class="chairs__opt"><input type="radio" name="shop-chairs" value="7" aria-label="7 chairs"><span aria-hidden="true">7</span></label>
+                  <label class="chairs__opt"><input type="radio" name="shop-chairs" value="8" aria-label="8 chairs"><span aria-hidden="true">8</span></label>
+                  <label class="chairs__opt"><input type="radio" name="shop-chairs" value="9" aria-label="9 chairs"><span aria-hidden="true">9</span></label>
+                  <label class="chairs__opt"><input type="radio" name="shop-chairs" value="10" aria-label="10 chairs"><span aria-hidden="true">10</span></label>
+                </div>
+              </fieldset>
+              <div class="plan__result" data-plan-result hidden>
+                <p class="plan__tier"><strong data-plan-name>Shop 2</strong>, <span data-plan-seats>up to 2 chairs</span></p>
+                <ul class="plan__prices" role="list" aria-label="Shop plan prices">
+                  <li class="price">
+                    <span class="price__label">Monthly</span>
+                    <span class="price__amount"><strong data-plan-month>$39</strong> a month</span>
+                  </li>
+                  <li class="price">
+                    <span class="price__label">Yearly</span>
+                    <span class="price__amount"><strong data-plan-year>$421</strong> a year</span>
+                    <span class="price__note" data-plan-held hidden>Yearly billing coming soon</span>
+                  </li>
+                </ul>
+                <p class="sr-only" aria-live="polite" aria-atomic="true" data-plan-live></p>
+              </div>
+              <div class="plan__tablewrap" data-plan-table>
+                <table class="plan__table">
+                  <caption class="sr-only">Shop plan prices by number of chairs</caption>
+                  <thead><tr><th scope="col">Chairs</th><th scope="col">Plan</th><th scope="col">Monthly</th><th scope="col">Yearly</th></tr></thead>
+                  <tbody>
+                  <tr data-tier="shop_2" data-seats="2" data-month="39" data-year="421"><th scope="row">1 or 2</th><td>Shop 2</td><td>$39</td><td>$421</td></tr>
+                  <tr data-tier="shop_3" data-seats="3" data-month="55" data-year="594"><th scope="row">3</th><td>Shop 3</td><td>$55</td><td>$594</td></tr>
+                  <tr data-tier="shop_4" data-seats="4" data-month="72" data-year="778"><th scope="row">4</th><td>Shop 4</td><td>$72</td><td>$778</td></tr>
+                  <tr data-tier="shop_5" data-seats="5" data-month="85" data-year="918"><th scope="row">5</th><td>Shop 5</td><td>$85</td><td>$918</td></tr>
+                  <tr data-tier="shop_6" data-seats="6" data-month="95" data-year="1026" data-held><th scope="row">6</th><td>Shop 6</td><td>$95</td><td>$1,026 <span class="plan__soon">Coming soon</span></td></tr>
+                  <tr data-tier="shop_8" data-seats="8" data-month="120" data-year="1296" data-held><th scope="row">7 or 8</th><td>Shop 8</td><td>$120</td><td>$1,296 <span class="plan__soon">Coming soon</span></td></tr>
+                  <tr data-tier="shop_10" data-seats="10" data-month="145" data-year="1566" data-held><th scope="row">9 or 10</th><td>Shop 10</td><td>$145</td><td>$1,566 <span class="plan__soon">Coming soon</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="plan__fine">Plus applicable tax.</p>
+            </div>
+          </div>
+        </section>
       </div>
     </section>
 
