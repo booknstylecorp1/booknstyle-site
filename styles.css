@@ -364,6 +364,10 @@ a.store-badge:hover { transform: translateY(-2px); }
 .site-nav ul a:hover::after, .site-nav ul a.is-active::after { transform: scaleX(1); }
 .nav-extra { display: none; }
 .nav-toggle { display: none; }
+/* Six menu items (Pricing, Dec 11 2026): each stays on one line, and the logo pill and the button keep their size */
+.site-nav ul a { white-space: nowrap; }
+.brand-pill { flex-shrink: 0; }
+.header-cta { flex-shrink: 0; }
 
 @media (max-width: 959px) {
   .header-inner { height: 64px; gap: 12px; }
@@ -396,6 +400,7 @@ a.store-badge:hover { transform: translateY(-2px); }
   .nav-open .site-nav ul li:nth-child(3) { transition-delay: .1s; }
   .nav-open .site-nav ul li:nth-child(4) { transition-delay: .15s; }
   .nav-open .site-nav ul li:nth-child(5) { transition-delay: .2s; }
+  .nav-open .site-nav ul li:nth-child(6) { transition-delay: .25s; }
   .nav-extra { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; margin-top: auto; padding-top: 28px; border-top: 1px solid var(--line-soft); }
   .nav-extra p { color: var(--text-3); font-size: .9rem; }
   .nav-extra p a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; overflow-wrap: anywhere; }

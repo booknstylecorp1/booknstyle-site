@@ -1,0 +1,65 @@
+/* BookNStyle, booknstyle.com/pricing/ (owner Dec 11 2026): the Pricing page.
+   Only what this page adds. The header, footer, plan cards (section 26), cards, FAQ and the
+   download card all come from ../styles.css, so the page matches the home page exactly. */
+
+/* The opening: centered, the hero's champagne light over ink and navy */
+.pr-hero { position: relative; overflow: clip; background: var(--ink-0); text-align: center;
+  padding: calc(76px + clamp(48px, 2rem + 5vw, 120px)) 0 clamp(36px, 1.5rem + 3vw, 72px); }
+.pr-hero__bg { position: absolute; inset: 0; pointer-events: none; }
+.pr-hero__bg::before {
+  content: ""; position: absolute; inset: 0;
+  background:
+    radial-gradient(42% 46% at 50% 8%, rgba(200, 149, 106, .2), rgba(200, 149, 106, 0) 72%),
+    radial-gradient(60% 70% at 85% 70%, rgba(42, 46, 84, .75), rgba(10, 11, 17, 0) 72%),
+    linear-gradient(180deg, var(--ink-0) 0%, var(--navy) 45%, var(--ink-0) 100%);
+}
+.pr-hero__inner { position: relative; display: flex; flex-direction: column; align-items: center; }
+.pr-hero__title { margin-top: 22px; font-size: var(--fs-display); line-height: 1; letter-spacing: -.026em; max-width: 11em; }
+.pr-hero__lead { margin-top: 24px; margin-inline: auto; max-width: 32em; }
+@media (max-width: 359px) { .pr-hero__title { font-size: min(var(--fs-display), 15vw); } }
+
+/* Two glass tiles that jump to each plan */
+.pr-jump { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: 100%; max-width: 520px; margin-top: clamp(28px, 1.2rem + 2vw, 44px); }
+.pr-jump__link {
+  display: grid; gap: 4px; justify-items: center; min-height: 64px; padding: 14px 12px; border-radius: var(--r-xl, 22px);
+  text-decoration: none; color: var(--text);
+  background: var(--glass-fill); box-shadow: inset 0 0 0 1px var(--glass-edge), var(--glass-hi);
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  transition: box-shadow .4s, transform .5s var(--ease-out), background-color .4s;
+}
+.pr-jump__link:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 1px rgba(236, 200, 160, .45), var(--glass-hi); }
+.pr-jump__link:focus-visible { outline-offset: 4px; border-radius: var(--r-xl, 22px); }
+.pr-jump__k { font-size: .68rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--champ); }
+.pr-jump__v { font-family: var(--serif); font-size: clamp(1.15rem, 1rem + .6vw, 1.45rem); line-height: 1.15; color: var(--cream); }
+
+/* The two plans, one under the other */
+.pr-plans { padding-top: clamp(8px, 1vw, 16px); }
+.pr-plans .plan:first-child { margin-top: 0; }
+.pr-plan .plan__card { align-items: start; }
+
+/* What's included: under the prices, the full width of the card */
+.pr-incl { grid-column: 1 / -1; min-width: 0; padding-top: clamp(20px, 1rem + 1vw, 28px); border-top: 1px solid var(--line-soft); }
+.pr-incl__title { font-size: .72rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--champ-l); }
+.pr-incl__list { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 32px; margin-top: 10px; }
+.pr-incl__list li { display: flex; align-items: baseline; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line-soft); color: var(--text); font-size: .98rem; line-height: 1.45; }
+.pr-incl__list svg { flex: none; width: 11px; height: 11px; fill: var(--champ-l); translate: 0 1px; }
+@media (min-width: 640px) { .pr-incl__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .pr-incl__list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* The ways in: under the list */
+.pr-cta { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+.pr-cta .shops__hint { margin: 0; color: var(--text-2); }
+.pr-cta__alt { display: inline-flex; align-items: center; min-height: 48px; padding-inline: 4px; color: var(--champ-l); font-size: .95rem; font-weight: 500;
+  text-decoration: underline; text-decoration-color: rgba(223, 185, 144, .45); text-underline-offset: 3px; }
+.pr-cta__alt:hover { text-decoration-color: var(--champ-l); }
+.pr-cta__hint { flex-basis: 100%; margin: 0; color: var(--text-3); font-size: .9rem; line-height: 1.5; }
+@media (max-width: 479px) {
+  .pr-cta { flex-direction: column; align-items: stretch; text-align: center; }
+  .pr-cta .btn { width: 100%; justify-content: center; }
+  .pr-cta__alt { justify-content: center; }
+}
+
+/* Good to know */
+.pr-know { margin-top: clamp(3.25rem, 2rem + 4vw, 6rem); }
+/* Two across on phones and tablets: the third card takes the full row, never a lone half */
+@media (max-width: 1099px) { .pr-know > li:last-child:nth-child(odd) { grid-column: 1 / -1; } }
