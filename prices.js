@@ -1,6 +1,9 @@
 /* BookNStyle, booknstyle.com: the Shop plan's chair picker (home page, #shop-plan; Dec 10 2026).
    Vanilla JS, no network, no storage. The prices come from the table in the page (its rows'
-   data-tier, data-seats, data-month, data-year and data-held), the one place they are written.
+   data-tier, data-seats, data-month, data-year and data-buy-yearly), the one place they are written.
+   Yearly Shop 6, 8 and 10 are sold on the website only (owner Dec 10 2026): their rows carry
+   data-buy-yearly, and the result shows Buy yearly online, linking to the Shop plan page with
+   that plan chosen.
    Without JavaScript the table shows; with it, the picker and its result show in its place. */
 (() => {
   'use strict';
@@ -12,10 +15,11 @@
   const result = root.querySelector('[data-plan-result]');
   const table = root.querySelector('[data-plan-table]');
   const rows = Array.from(root.querySelectorAll('tr[data-tier]')).map((tr) => ({
+    tier: tr.dataset.tier,
     seats: Number(tr.dataset.seats),
     month: Number(tr.dataset.month),
     year: Number(tr.dataset.year),
-    held: tr.hasAttribute('data-held'),
+    buy: tr.hasAttribute('data-buy-yearly'),
   })).filter((r) => r.seats > 0 && r.month > 0 && r.year > 0).sort((a, b) => a.seats - b.seats);
   if (!picker || !result || !table || !rows.length) return;
 
@@ -24,7 +28,7 @@
   const seatsEl = el('seats');
   const monthEl = el('month');
   const yearEl = el('year');
-  const heldEl = el('held');
+  const buyEl = el('buy');
   const liveEl = el('live');
   const soloEl = picker.querySelector('[data-plan-solo]');
   const dollars = (n) => '$' + n.toLocaleString('en-US');
@@ -40,7 +44,10 @@
     seatsEl.textContent = 'up to ' + t.seats + ' chairs';
     monthEl.textContent = dollars(t.month);
     yearEl.textContent = dollars(t.year);
-    heldEl.hidden = !t.held;
+    if (buyEl) {
+      buyEl.hidden = !t.buy;
+      buyEl.href = 'https://app.booknstyle.com/shop-plan/?tier=' + encodeURIComponent(t.tier) + '&plan=annual';
+    }
     if (soloEl) soloEl.hidden = chairs !== 1;
     root.dataset.chairs = String(chairs);
     if (!announce) return;
@@ -49,7 +56,7 @@
     timer = setTimeout(() => {
       liveEl.textContent = chairs + (chairs === 1 ? ' chair: ' : ' chairs: ') + 'Shop ' + t.seats + ', up to ' + t.seats +
         ' chairs. ' + dollars(t.month) + ' a month, or ' + dollars(t.year) + ' a year' +
-        (t.held ? '. Yearly billing coming soon.' : '.') +
+        (t.buy ? '. Buy yearly online, below.' : '.') +
         (chairs === 1 ? ' Working alone? BookNStyle Pro is $20 a month.' : '');
     }, 350);
   };

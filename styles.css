@@ -1767,14 +1767,19 @@ html.aud-shop #shops .solo__card { position: relative; left: auto; top: auto; tr
   .plan__table th, .plan__table td { padding: 10px 6px; }
 }
 .plan__table td, .plan__table thead th { white-space: nowrap; }
-.plan__soon { display: block; color: var(--text-3); font-size: .8rem; white-space: nowrap; }
+.plan__buy { display: block; color: var(--champ-l); font-size: .8rem; white-space: nowrap; text-decoration: underline; text-decoration-color: rgba(223, 185, 144, .45); text-underline-offset: 3px; }
+.plan__buy:hover { text-decoration-color: var(--champ-l); }
+/* Yearly Shop 6, 8 and 10 are sold on the website only (owner Dec 10 2026): the link in the result card */
+.price__buy { justify-self: start; padding-block: 12px; color: var(--champ-l); text-decoration: underline; text-decoration-color: rgba(223, 185, 144, .45); text-underline-offset: 3px; }
+.price__buy:hover { text-decoration-color: var(--champ-l); }
+.price__buy[hidden] { display: none; }
 /* Narrow phones (down to 320 px): the table fits without sideways scroll */
 @media (max-width: 429px) {
   .plan__table { font-size: .78rem; }
   .plan__table th, .plan__table td { padding: 9px 2px; }
   .plan__table tr > :first-child { padding-left: 0; }
   .plan__table thead th { font-size: .6rem; letter-spacing: .04em; }
-  .plan__soon { font-size: .68rem; }
+  .plan__buy { font-size: .68rem; }
 }
 /* Under the chair picker: where plans start, and for 1 chair, a pointer to the Pro plan (owner Dec 10 2026) */
 .chairs__note { margin-top: 12px; color: var(--text-3); font-size: .9rem; line-height: 1.5; }
