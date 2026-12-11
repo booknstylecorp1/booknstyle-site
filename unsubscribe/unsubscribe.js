@@ -9,8 +9,21 @@
   const API_URL = 'https://ebrxekhmlxlccuvcwiwb.supabase.co/functions/v1/marketing-unsubscribe';
   // The same shape as UNSUBSCRIBE_KEY_PATTERN in _shared/marketingUnsubscribe.ts.
   const KEY = /^u1\.[0-9a-f]{32}\.[A-Za-z0-9_-]{43}$/;
+  // The setup reminders' "Stop these reminders" key (migration 224): the same
+  // shape as SETUP_STOP_KEY_PATTERN. It stops those reminders only.
+  const STOP_KEY = /^s1\.[0-9a-f]{32}\.[A-Za-z0-9_-]{43}$/;
+  // The "Finish your page" tips' "Stop these tips" key (migration 249): the
+  // same shape as TIPS_STOP_KEY_PATTERN. It stops those tips only.
+  const TIPS_KEY = /^t1\.[0-9a-f]{32}\.[A-Za-z0-9_-]{43}$/;
+  // The rebooking reminders' "Stop rebooking reminders" key (migrations 260
+  // and 261): the same shape as REBOOK_STOP_KEY_PATTERN. It stops those
+  // reminders only.
+  const REBOOK_KEY = /^b1\.[0-9a-f]{32}\.[A-Za-z0-9_-]{43}$/;
   const params = new URLSearchParams(location.search);
   const key = (params.get('k') || '').trim();
+  const isTips = TIPS_KEY.test(key);
+  const isRebook = REBOOK_KEY.test(key);
+  const isStop = STOP_KEY.test(key) || isTips || isRebook;
   const isLocal = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 
   const title = document.querySelector('[data-u-title]');
@@ -25,6 +38,24 @@
   const fail = (msg) => { error.textContent = msg; error.hidden = false; };
 
   const unsubscribed = () => {
+    if (isRebook) {
+      show('Rebooking reminders stopped', "We won't send any more reminders to book your next visit, by email or notification. Emails about your bookings, payments and account still come. You can turn them back on in the BookNStyle app under Notification settings. Questions? Email support@booknstyle.com.");
+      unsub.hidden = true;
+      backIsMain();
+      return;
+    }
+    if (isTips) {
+      show('Tips stopped', "We won't send any more tips about finishing your BookNStyle page. Important notices about your page, bookings, payments and account still come. Questions? Email support@booknstyle.com.");
+      unsub.hidden = true;
+      backIsMain();
+      return;
+    }
+    if (isStop) {
+      show('Reminders stopped', "We won't send any more reminders about finishing your BookNStyle page. Your page stays saved, and emails about your bookings, payments and account still come. Questions? Email support@booknstyle.com.");
+      unsub.hidden = true;
+      backIsMain();
+      return;
+    }
     show("You're unsubscribed", "You won't get any more tips, updates or offers from BookNStyle by email. Emails about your bookings, payments and account still come. Questions? Email support@booknstyle.com.");
     unsub.hidden = true;
     backIsMain();
@@ -43,7 +74,9 @@
       if (!resp.ok || !data || !data.ok) throw new Error((data && data.error) || 'Something went wrong. Please try again.');
       unsubscribed();
     } catch (e) {
-      show("We couldn't unsubscribe you yet", 'Please tap Unsubscribe again, or reply "unsubscribe" to our email.');
+      if (isTips) show("We couldn't stop the tips yet", 'Please tap Stop tips again, or reply "stop" to our email.');
+      else if (isStop) show("We couldn't stop the reminders yet", 'Please tap Stop reminders again, or reply "stop" to our email.');
+      else show("We couldn't unsubscribe you yet", 'Please tap Unsubscribe again, or reply "unsubscribe" to our email.');
       fail(e.message);
     } finally {
       unsub.disabled = false;
@@ -52,6 +85,27 @@
 
   // Local preview only (ignored on booknstyle.com).
   if (isLocal && params.get('preview') === 'done') { unsubscribed(); return; }
+
+  if (isRebook) {
+    show('Stop rebooking reminders?', "You'll stop getting reminders when it's time to book your next visit. Emails about your bookings, payments and account still come.");
+    unsub.textContent = 'Stop reminders';
+    unsub.hidden = false;
+    return;
+  }
+
+  if (isTips) {
+    show('Stop the tips about your page?', "You'll stop getting tips about finishing your BookNStyle page. Important notices about your page, bookings, payments and account still come.");
+    unsub.textContent = 'Stop tips';
+    unsub.hidden = false;
+    return;
+  }
+
+  if (isStop) {
+    show('Stop the reminders about your page?', "You'll stop getting reminders about finishing your BookNStyle page. Emails about your bookings, payments and account still come.");
+    unsub.textContent = 'Stop reminders';
+    unsub.hidden = false;
+    return;
+  }
 
   if (!KEY.test(key)) {
     show("This link isn't complete", 'Please use the Unsubscribe link in your BookNStyle email, or reply "unsubscribe" to that email.');
