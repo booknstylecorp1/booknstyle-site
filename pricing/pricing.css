@@ -46,19 +46,6 @@
 @media (min-width: 640px) { .pr-incl__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1100px) { .pr-incl__list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
-/* The ways in: under the list */
-.pr-cta { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
-.pr-cta .shops__hint { margin: 0; color: var(--text-2); }
-.pr-cta__alt { display: inline-flex; align-items: center; min-height: 48px; padding-inline: 4px; color: var(--champ-l); font-size: .95rem; font-weight: 500;
-  text-decoration: underline; text-decoration-color: rgba(223, 185, 144, .45); text-underline-offset: 3px; }
-.pr-cta__alt:hover { text-decoration-color: var(--champ-l); }
-.pr-cta__hint { flex-basis: 100%; margin: 0; color: var(--text-3); font-size: .9rem; line-height: 1.5; }
-@media (max-width: 479px) {
-  .pr-cta { flex-direction: column; align-items: stretch; text-align: center; }
-  .pr-cta .btn { width: 100%; justify-content: center; }
-  .pr-cta__alt { justify-content: center; }
-}
-
 /* Good to know */
 .pr-know { margin-top: clamp(3.25rem, 2rem + 4vw, 6rem); }
 /* Two across on phones and tablets: the third card takes the full row, never a lone half */
