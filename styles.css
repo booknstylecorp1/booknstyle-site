@@ -812,7 +812,7 @@ html:not(.js) .aud { display: none; }
 .section--paper .card p { color: var(--ink-text-2); }
 .section--paper .card__icon { border-color: rgba(138, 95, 60, .35); color: #8A5F3C; }
 .section--paper .card:hover .card__icon { background: #8A5F3C; color: var(--paper); border-color: #8A5F3C; }
-.cta-row { margin-top: 40px; display: flex; justify-content: center; }
+.cta-row { margin-top: 40px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px 20px; }
 
 /* ==========================================================================
    14. How it works (tabs + steps)
