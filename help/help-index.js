@@ -116,7 +116,7 @@ window.BNS_HELP_INDEX = [
  },
  {
   "q": "When am I charged for the service?",
-  "a": "The booking fee is charged when you book. On a card booking, the service price is held on your card up to 48 hours before your appointment and charged after it: when your pro marks it complete, or automatically 1 hour after the scheduled end time. If you pay your pro in cash, only the booking fee is ever charged.",
+  "a": "The booking fee is charged when you book. On a card booking, the service price is held on your card up to 48 hours before your appointment and charged after it: when your pro marks it complete, or automatically 15 minutes after the scheduled end time. If you pay your pro in cash, only the booking fee is ever charged.",
   "t": "Payments and cards",
   "g": "For clients",
   "u": "clients/payments/#when-am-i-charged-for-the-service"
@@ -284,7 +284,7 @@ window.BNS_HELP_INDEX = [
  },
  {
   "q": "My pro didn't show up",
-  "a": "Open Bookings, go to Past, and tap Pro didn't show? on the appointment. On a card booking it's there from the start time until 1 hour after the scheduled end, and it pauses the card charge while our team checks with you and your pro.",
+  "a": "Open Bookings, go to Past, and tap Pro didn't show? on the appointment. On a card booking it's there from the start time until 15 minutes after the scheduled end, and it pauses the card charge while our team checks with you and your pro.",
   "t": "Refunds and disputes",
   "g": "For clients",
   "u": "clients/refunds-disputes/#my-pro-didnt-show-up"
@@ -508,7 +508,7 @@ window.BNS_HELP_INDEX = [
  },
  {
   "q": "When is the client charged for the visit?",
-  "a": "On a card booking, the service price is held on the client's card up to 48 hours before the appointment and charged when you mark the appointment complete, which you can do once it has started, or automatically 1 hour after the scheduled end time.",
+  "a": "On a card booking, the service price is held on the client's card up to 48 hours before the appointment and charged when you mark the appointment complete, which you can do once it has started, or automatically 15 minutes after the scheduled end time.",
   "t": "Policies, fees and disputes",
   "g": "For pros",
   "u": "pros/policies/#when-is-the-client-charged-for-the-visit"
