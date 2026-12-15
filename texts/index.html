@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-/x7W7R75k8Roq0WaVRQX9blP4OufE5xbAdzklGxsgpw='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; media-src 'none'; connect-src 'self'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Text messages | BookNStyle</title>
+  <meta name="description" content="How BookNStyle text messages work: who sends them, what they say, how clients opt in, how often they come, and how to stop them.">
+  <link rel="canonical" href="https://booknstyle.com/texts/">
+  <meta name="theme-color" content="#0A0B11">
+  <meta name="color-scheme" content="dark">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BookNStyle">
+  <meta property="og:url" content="https://booknstyle.com/texts/">
+  <meta property="og:title" content="Text messages from BookNStyle">
+  <meta property="og:description" content="How BookNStyle text messages work: who sends them, what they say, how clients opt in, how often they come, and how to stop them.">
+  <meta property="og:image" content="https://booknstyle.com/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The BookNStyle logo.">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Text messages from BookNStyle">
+  <meta name="twitter:description" content="How BookNStyle text messages work: who sends them, what they say, how clients opt in, how often they come, and how to stop them.">
+  <meta name="twitter:image" content="https://booknstyle.com/assets/og.png">
+
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="preload" href="../assets/fonts/ibarra-real-nova.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/ibarra-real-nova-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="../styles.css?v=20261211c">
+  <link rel="stylesheet" href="../texts/texts.css?v=20261214a">
+  <script src="../main.js?v=20261208-shops" defer></script>
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M3 6.5l9 6.5 9-6.5"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7.5"/><path d="M21 21l-4.6-4.6"/></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="17" rx="2.5"/><path d="M16 2.5v4M8 2.5v4M3 10h18"/></symbol>
+      <symbol id="i-card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20M6 15h4"/></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 4v6h-6"/><path d="M3 20v-6h6"/><path d="M19.4 9A8 8 0 0 0 5.3 6.3L3 8.6M21 15.4l-2.3 2.3A8 8 0 0 1 4.6 15"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></symbol>
+      <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></symbol>
+      <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10.5" rx="2.5"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></symbol>
+      <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7.1-7.1l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7.1 7.1l1.7-1.7"/></symbol>
+      <!-- Social marks (Dec 5 2026): each network's own glyph, one color, as a link to BookNStyle's page -->
+      <symbol id="s-instagram" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M7.5 2.5h9a5 5 0 0 1 5 5v9a5 5 0 0 1-5 5h-9a5 5 0 0 1-5-5v-9a5 5 0 0 1 5-5z"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.25"/></symbol>
+      <symbol id="s-tiktok" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></symbol>
+      <symbol id="s-x" viewBox="0 0 24 24"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></symbol>
+      <symbol id="s-youtube" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></symbol>
+      <symbol id="s-facebook" viewBox="0 0 24 24"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" data-header>
+    <div class="container header-inner">
+      <a class="brand brand-pill" href="../" aria-label="BookNStyle home">
+        <!-- The app's logo pill (lib/brandMark.ts): the wordmark in a champagne glass pill, with a soft light that passes in 3.2 s once every 6.5 s -->
+        <span class="brand-pill__glass" aria-hidden="true">
+          <span class="brand-pill__sheen"></span>
+          <img class="brand-pill__word" src="../assets/brand/wordmark-on-dark@2x.png" srcset="../assets/brand/wordmark-on-dark@2x.png 2x, ../assets/brand/wordmark-on-dark@3x.png 3x" width="105" height="17" alt="">
+        </span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Text messages proof page (Dec 14 2026). Public and needs no login, so phone carriers reviewing BookNStyle's
+         toll-free number can see how clients opt in. The consent wording below must match the app word for word
+         (wording versions sms-booking-v1-2026-12-14 and sms-rebook-v1-2026-12-14). If the app wording changes, change it here too. -->
+    <section class="tx-hero grain" aria-labelledby="texts-title">
+      <div class="hero__bg" aria-hidden="true"></div>
+      <div class="container">
+        <p class="eyebrow"><span class="eyebrow__rule"></span>Text messages<span class="eyebrow__rule"></span></p>
+        <h1 class="display tx-display" id="texts-title">Texts from <em>BookNStyle.</em></h1>
+        <p class="lead">BookNStyle is a beauty and wellness booking app. Clients can choose to get text messages about their bookings. Texts stay off until you turn them on.</p>
+      </div>
+    </section>
+
+    <hr class="hairline">
+
+    <section class="section section--ink" aria-label="How BookNStyle text messages work">
+      <div class="container tx-narrow">
+
+        <div class="tx-block" id="what">
+          <h2 class="tx-h2">Who sends them, <em>and what they say.</em></h2>
+          <p class="tx-p">Every text comes from <strong>BookNStyle</strong>, a beauty and wellness booking app run by BookNStyle LLC in New York. There are two kinds of texts, and you choose each one yourself.</p>
+          <ul class="tx-list" role="list">
+            <li><strong>Booking texts.</strong> A confirmation when you book, a reminder before each appointment, and a notice when your pro suggests a new time or cancels.</li>
+            <li><strong>Rebooking reminders.</strong> A separate choice. Up to 2 texts a month reminding you to book again with the pro you last visited. These are marketing texts.</li>
+            <li><strong>One-time codes.</strong> A 6-digit code to check your number when you turn texts on. Texts start only after you enter it.</li>
+          </ul>
+        </div>
+
+        <div class="tx-block" id="opt-in">
+          <h2 class="tx-h2">How you turn <em>texts on.</em></h2>
+          <p class="tx-p">In the BookNStyle app, the two boxes sit under the phone number field at checkout, and in Profile, Notifications. Both start unchecked and are never checked for you. The second box shows only after the first one is checked. When you check a box, we text you a 6-digit code to make sure the number is yours.</p>
+          <!-- These are faithful HTML replicas of the app screens. Real app screenshots can replace them later:
+               keep the same wording, show both boxes unchecked, and keep the alt text describing each screen. -->
+          <div class="tx-screens">
+            <figure class="tx-shot">
+              <div class="tx-phone" role="group" aria-label="Replica of the app's text message choices at checkout">
+                <p class="tx-phone__title">Your phone number</p>
+                <p class="tx-phone__sub">For texts about this booking, if you want them.</p>
+                <label class="tx-field">
+                  <span class="tx-field__label">Mobile number</span>
+                  <input class="tx-field__input" type="tel" value="(555) 555-0123" disabled>
+                </label>
+                <label class="tx-check">
+                  <input type="checkbox" disabled aria-describedby="tx-line-1">
+                  <span>
+                    <span class="tx-check__label">Text me booking updates</span>
+                    <span class="tx-check__line" id="tx-line-1">Confirmations, reminders and changes for your BookNStyle bookings, sent to the number above. Up to 5 texts per booking. Msg and data rates may apply. Reply STOP to cancel, HELP for help. See <a href="https://legal.booknstyle.com/terms/">Terms</a> and <a href="https://legal.booknstyle.com/privacy/">Privacy</a>.</span>
+                  </span>
+                </label>
+                <label class="tx-check tx-check--second">
+                  <input type="checkbox" disabled aria-describedby="tx-line-2">
+                  <span>
+                    <span class="tx-check__label">Also text me when it's time to rebook</span>
+                    <span class="tx-check__line" id="tx-line-2">By checking this box, you agree to get recurring marketing texts from BookNStyle, sent by automated technology, reminding you to book again with your pro, at the number above. Up to 2 a month. Consent is not a condition of any purchase. Msg and data rates may apply. Reply STOP to cancel, HELP for help. See <a href="https://legal.booknstyle.com/terms/">Terms</a> and <a href="https://legal.booknstyle.com/privacy/">Privacy</a>.</span>
+                  </span>
+                </label>
+              </div>
+              <figcaption>Both boxes start unchecked. The second box appears only after the first is checked. Booking works the same with or without texts.</figcaption>
+            </figure>
+            <figure class="tx-shot">
+              <div class="tx-phone" role="group" aria-label="Replica of the app's 6-digit code screen">
+                <p class="tx-phone__title">Enter your code</p>
+                <p class="tx-phone__sub">We texted a 6-digit code to the number ending in 0123.</p>
+                <div class="tx-code" aria-hidden="true"><span>4</span><span>8</span><span>2</span><span class="is-empty">0</span><span class="is-empty">0</span><span class="is-empty">0</span></div>
+                <button class="tx-phone__btn" type="button" disabled>Turn on texts</button>
+                <p class="tx-phone__link">Send a new code</p>
+                <p class="tx-phone__fine">Codes expire in 10 minutes.</p>
+              </div>
+              <figcaption>The code text reads:</figcaption>
+              <p class="tx-msg__bubble tx-msg__bubble--code">BookNStyle: Your code is 482913. Enter it in the app to turn on texts. Don't share this code.</p>
+            </figure>
+          </div>
+        </div>
+
+        <div class="tx-block" id="samples">
+          <h2 class="tx-h2">Sample <em>messages.</em></h2>
+          <p class="tx-p">Every text starts with BookNStyle. Names, times and links change for each booking.</p>
+          <ul class="tx-msgs" role="list">
+            <li><span class="tx-msg__when">Booking confirmed</span><span class="tx-msg__bubble">BookNStyle: You're booked with Amara, Silk Press, Sat Dec 19 at 2:00 PM. Service $85. View appointment: app.booknstyle.com/book/app?b=4vQ1xY7rTz2KpL9mNb3sWc</span></li>
+            <li><span class="tx-msg__when">Reminder before the appointment</span><span class="tx-msg__bubble">BookNStyle: Reminder, Silk Press with Amara is tomorrow, Sat Dec 19 at 2:00 PM. View appointment: app.booknstyle.com/book/app?b=4vQ1xY7rTz2KpL9mNb3sWc</span></li>
+            <li><span class="tx-msg__when">Your pro suggests a new time</span><span class="tx-msg__bubble">BookNStyle: Amara suggested a new time for your Silk Press: Mon Dec 21 at 11:00 AM. Accept or decline: app.booknstyle.com/book/app?b=4vQ1xY7rTz2KpL9mNb3sWc</span></li>
+            <li><span class="tx-msg__when">Rebooking reminder (marketing, separate choice)</span><span class="tx-msg__bubble">BookNStyle: Ready to lock in your next appointment with Amara? Reserve your spot: app.booknstyle.com/book/amarastyles Reply STOP to opt out</span></li>
+            <li><span class="tx-msg__when">After you turn on booking texts</span><span class="tx-msg__bubble">BookNStyle: You're signed up for booking texts. Up to 5 msgs per booking. Msg and data rates may apply. Reply HELP for help, STOP to cancel.</span></li>
+            <li><span class="tx-msg__when">After you turn on rebooking reminders</span><span class="tx-msg__bubble">BookNStyle: You'll also get texts when it's time to rebook, up to 2 a month. Msg and data rates may apply. Reply STOP to opt out.</span></li>
+            <li><span class="tx-msg__when">Reply to HELP</span><span class="tx-msg__bubble">BookNStyle: Help at booknstyle.com/help or support@booknstyle.com. We reply within 1 business day. Msg and data rates may apply. Reply STOP to opt out.</span></li>
+          </ul>
+        </div>
+
+        <div class="tx-block" id="how-often">
+          <h2 class="tx-h2">How often, <em>and how to stop.</em></h2>
+          <ul class="tx-list" role="list">
+            <li><strong>Booking texts:</strong> up to 5 per booking.</li>
+            <li><strong>Rebooking reminders:</strong> up to 2 a month.</li>
+            <li><strong>Codes:</strong> one each time you turn texts on or change your number.</li>
+            <li>Msg and data rates may apply.</li>
+            <li>You can also turn texts off at any time in the app, in Profile, Notifications.</li>
+          </ul>
+          <table class="tx-table">
+            <thead><tr><th scope="col">Reply</th><th scope="col">What happens</th></tr></thead>
+            <tbody>
+              <tr><td>STOP</td><td>Stops all texts right away. STOPALL, UNSUBSCRIBE, CANCEL, END and QUIT work too. We reply: "BookNStyle: You're unsubscribed and won't get more texts. Reply START to get booking texts again."</td></tr>
+              <tr><td>START</td><td>Turns booking texts back on. Rebooking reminders stay off until you check that box again in the app. We reply: "BookNStyle: Booking texts are back on. Msg and data rates may apply. Reply HELP for help, STOP to opt out."</td></tr>
+              <tr><td>HELP</td><td>We reply: "BookNStyle: Help at booknstyle.com/help or support@booknstyle.com. We reply within 1 business day. Msg and data rates may apply. Reply STOP to opt out."</td></tr>
+            </tbody>
+          </table>
+          <p class="tx-p">This number can't read other replies. To reach your pro, message them in the app. For help, email <a href="mailto:support@booknstyle.com">support@booknstyle.com</a>. We reply within 1 business day.</p>
+        </div>
+
+        <div class="tx-block" id="privacy">
+          <h2 class="tx-h2">Your choice, <em>your privacy.</em></h2>
+          <ul class="tx-list" role="list">
+            <li><strong>Consent is not a condition of any purchase.</strong> You can book without texts.</li>
+            <li>No mobile information will be shared with third parties or affiliates for marketing or promotional purposes.</li>
+            <li>Text messaging opt-in data and consent are not shared with any third parties, except the providers that deliver our messages.</li>
+            <li>We keep a record of when and how you agreed and when you opted out, to honor your choices.</li>
+            <li>Carriers are not liable for delayed or undelivered messages.</li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="section section--ink finale" aria-labelledby="finale-title">
+      <div class="container">
+        <div class="finale__card grain">
+          <span class="gr gr--row" aria-hidden="true">
+            <span class="gr__mark"><img src="../assets/mark.webp" width="504" height="459" alt="" loading="lazy"></span>
+          </span>
+          <h2 class="title" id="finale-title">The full <em>details.</em></h2>
+          <p class="lead">Our Terms and Privacy Policy each have a Text messages section.</p>
+          <div class="finale__ctas tx-links">
+            <a class="btn btn--gold" href="https://legal.booknstyle.com/terms/">Terms<svg class="btn__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn--gold" href="https://legal.booknstyle.com/privacy/">Privacy<svg class="btn__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+          <p class="tx-mail">Questions? Email <a href="mailto:support@booknstyle.com">support<wbr>@booknstyle.<wbr>com</a>. We reply within 1 business day.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <span class="gr gr--row" aria-label="BookNStyle" role="img">
+          <span class="gr__mark"><img src="../assets/mark.webp" width="504" height="459" alt="" loading="lazy"></span>
+          <span class="gr__word">BOOKNSTYLE</span>
+        </span>
+        <p>A marketplace connecting clients with independent personal care professionals. Founded in New York.</p>
+      </div>
+      <nav class="footer-col" aria-label="Explore" data-web-only>
+        <h2 class="footer-title">Explore</h2>
+        <ul role="list">
+          <li><a href="../#pros">For pros</a></li>
+          <li><a href="../#clients">For clients</a></li>
+          <li><a href="../#shops">For shops</a></li>
+          <li><a href="../#how">How it works</a></li>
+          <li><a href="../#faq">FAQ</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-label="Help and legal" data-web-only>
+        <h2 class="footer-title">Help and legal</h2>
+        <ul role="list">
+          <li><a href="../help/">Help Center</a></li>
+          <li><a href="https://legal.booknstyle.com/support/">Support</a></li>
+          <li><a href="https://legal.booknstyle.com/terms/">Terms</a></li>
+          <li><a href="https://legal.booknstyle.com/privacy/">Privacy</a></li>
+          <li><a href="https://legal.booknstyle.com/health-data/">Consumer Health Data Privacy Policy</a></li>
+          <li><a href="https://legal.booknstyle.com/delete-account/">Delete account</a></li>
+        </ul>
+      </nav>
+      <div class="footer-col">
+        <h2 class="footer-title">Contact</h2>
+        <ul role="list">
+          <li><a href="mailto:support@booknstyle.com"><svg aria-hidden="true"><use href="#i-mail"/></svg><span>support<wbr>@booknstyle.<wbr>com</span></a></li>
+        </ul>
+        <h2 class="footer-title footer-title--follow">Follow</h2>
+        <ul class="social" role="list" aria-label="BookNStyle on social media"><li><a class="social__btn" href="https://www.instagram.com/booknstyle.us" rel="me noopener" aria-label="BookNStyle on Instagram"><svg aria-hidden="true"><use href="#s-instagram"/></svg></a></li><li><a class="social__btn" href="https://www.tiktok.com/@booknstyle" rel="me noopener" aria-label="BookNStyle on TikTok"><svg aria-hidden="true"><use href="#s-tiktok"/></svg></a></li><li><a class="social__btn" href="https://x.com/booknstyleapp" rel="me noopener" aria-label="BookNStyle on X"><svg aria-hidden="true"><use href="#s-x"/></svg></a></li><li><a class="social__btn" href="https://www.youtube.com/@booknstyle" rel="me noopener" aria-label="BookNStyle on YouTube"><svg aria-hidden="true"><use href="#s-youtube"/></svg></a></li><li><a class="social__btn" href="https://www.facebook.com/profile.php?id=61595494400617" rel="me noopener" aria-label="BookNStyle on Facebook"><svg aria-hidden="true"><use href="#s-facebook"/></svg></a></li></ul>
+      </div>
+    </div>
+    <p class="footer-word container" aria-hidden="true">BookNStyle</p>
+    <div class="container footer-bottom">
+      <p>Copyright 2026 BookNStyle LLC, 111 Great Neck Road, Suite 306, Great Neck, NY 11021</p>
+      <p>BookNStyle is for adults 18 and older.</p>
+    </div>
+  </footer>
+</body>
+</html>

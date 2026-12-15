@@ -1,0 +1,97 @@
+/* BookNStyle text messages page (booknstyle.com/texts/). Built on styles.css:
+   the same tokens, type, sections, closing card and footer as the Help Center.
+   Only this page's own pieces live here: the hero, the facts list, the app
+   replicas (phone field, the two consent boxes, the code screen) and the
+   sample text bubbles. The replicas use the app's dark surface colors. */
+
+/* Hero (the Help Center's, centred) */
+.tx-hero { position: relative; overflow: clip; padding: calc(76px + clamp(3rem, 2rem + 5vw, 7rem)) 0 clamp(3rem, 2rem + 4vw, 5.5rem); background: var(--ink-0); text-align: center; }
+.tx-hero .container { position: relative; display: flex; flex-direction: column; align-items: center; }
+.tx-hero .eyebrow { margin-top: 0; }
+.tx-display { margin-top: 22px; max-width: 13em; }
+.tx-hero .lead { margin-top: 24px; margin-inline: auto; }
+
+.tx-narrow { max-width: 860px; }
+.tx-block + .tx-block { margin-top: clamp(3.5rem, 2.5rem + 3vw, 5.5rem); }
+.tx-h2 { margin: 0; color: var(--text); font-family: var(--serif); font-weight: 400; font-size: var(--fs-h3); line-height: 1.15; letter-spacing: -.012em; text-wrap: balance; }
+.tx-h2 em { font-style: italic; background: var(--grad-gold-text); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .06em; }
+.tx-p { margin-top: 16px; color: var(--text-2); font-size: 1.0625rem; line-height: 1.7; text-wrap: pretty; }
+.tx-p strong, .tx-list strong { color: var(--text); font-weight: 600; }
+.tx-p a, .tx-list a, .tx-table a { color: var(--champ-l); overflow-wrap: anywhere; }
+
+/* Facts list */
+.tx-list { margin: 18px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.tx-list li { padding: 16px 4px; border-bottom: 1px solid var(--line-soft); color: var(--text-2); font-size: 1.0625rem; line-height: 1.6; }
+
+/* Replies table */
+.tx-table { width: 100%; margin-top: 18px; border-collapse: collapse; font-size: 1rem; line-height: 1.55; }
+.tx-table th, .tx-table td { padding: 14px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line-soft); }
+.tx-table th { color: var(--champ-l); font-size: var(--fs-eyebrow); font-weight: 600; letter-spacing: .2em; text-transform: uppercase; border-bottom-color: var(--line); }
+.tx-table td { color: var(--text-2); }
+.tx-table td:first-child { color: var(--text); font-weight: 600; white-space: nowrap; }
+@media (max-width: 599px) {
+  .tx-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .tx-table tr { display: block; padding: 12px 0; border-bottom: 1px solid var(--line-soft); }
+  .tx-table td { display: block; padding: 4px 4px; border: 0; }
+  .tx-table td:first-child { white-space: normal; }
+}
+
+/* App replicas: two phone screens side by side, stacked on phones */
+.tx-screens { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 3vw, 36px); margin-top: 28px; align-items: start; }
+@media (max-width: 759px) { .tx-screens { grid-template-columns: 1fr; } }
+.tx-shot { margin: 0; }
+.tx-shot figcaption { margin-top: 14px; color: var(--text-3); font-size: var(--fs-small); line-height: 1.55; text-align: center; }
+.tx-phone {
+  max-width: 380px; margin-inline: auto; padding: 26px 20px 28px; border-radius: 34px;
+  background: var(--app-bg); border: 1px solid var(--app-border-strong);
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .8), inset 0 1px 0 rgba(255, 255, 255, .06);
+  color: var(--cream); font-family: var(--sans); text-align: left;
+}
+.tx-phone__title { margin: 0 0 4px; font-family: var(--serif); font-size: 1.5rem; font-weight: 400; line-height: 1.2; color: var(--cream); }
+.tx-phone__sub { margin: 0 0 18px; color: var(--text-3); font-size: .875rem; line-height: 1.5; }
+.tx-field { display: block; }
+.tx-field__label { display: block; margin-bottom: 8px; color: var(--text-2); font-size: .8125rem; font-weight: 600; }
+.tx-field__input {
+  display: block; width: 100%; min-height: 50px; padding: 0 16px; border-radius: 14px;
+  border: 1px solid var(--app-border-strong); background: var(--app-surface); color: var(--cream);
+  font: inherit; font-size: 1rem; -webkit-appearance: none; appearance: none;
+}
+.tx-field__input:disabled { opacity: 1; -webkit-text-fill-color: var(--cream); }
+.tx-check { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 12px; margin-top: 18px; padding: 14px; border-radius: 16px; background: var(--app-surface); border: 1px solid var(--app-border); }
+.tx-check--second { margin-left: 22px; }
+.tx-check input {
+  width: 24px; height: 24px; margin: 1px 0 0; border-radius: 7px; border: 1.5px solid var(--champ-l);
+  background: transparent; -webkit-appearance: none; appearance: none; opacity: 1;
+}
+.tx-check__label { display: block; color: var(--cream); font-size: 1rem; font-weight: 600; line-height: 1.35; }
+.tx-check__line { display: block; margin-top: 6px; color: var(--text-2); font-size: .8125rem; line-height: 1.55; }
+.tx-check__line a { color: var(--champ-l); }
+.tx-code { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin-top: 6px; }
+.tx-code span {
+  display: grid; place-items: center; aspect-ratio: 4 / 5; border-radius: 12px;
+  border: 1px solid var(--app-border-strong); background: var(--app-surface);
+  color: var(--cream); font-family: var(--serif); font-size: 1.6rem; line-height: 1;
+}
+.tx-code span.is-empty { color: transparent; border-color: var(--app-border); }
+.tx-phone__btn {
+  display: flex; align-items: center; justify-content: center; width: 100%; min-height: 50px; margin-top: 20px;
+  border: 0; border-radius: 999px; background: var(--grad-gold); color: var(--ink-text);
+  font: inherit; font-size: 1rem; font-weight: 600; opacity: 1;
+}
+.tx-phone__link { margin: 14px 0 0; color: var(--champ-l); font-size: .875rem; font-weight: 600; text-align: center; }
+.tx-phone__fine { margin: 14px 0 0; color: var(--text-3); font-size: .8125rem; line-height: 1.5; text-align: center; }
+
+/* Sample text bubbles */
+.tx-msgs { margin: 22px 0 0; padding: 0; list-style: none; display: grid; gap: 22px; }
+.tx-msg__when { display: block; margin-bottom: 8px; color: var(--champ-l); font-size: var(--fs-eyebrow); font-weight: 600; letter-spacing: .2em; text-transform: uppercase; }
+.tx-msg__bubble {
+  display: block; max-width: 34em; padding: 14px 18px; border-radius: 20px 20px 20px 6px;
+  background: var(--app-surface); border: 1px solid var(--app-border);
+  color: var(--cream); font-family: var(--sans); font-size: 1rem; line-height: 1.5; overflow-wrap: anywhere;
+}
+
+/* Closing card bits (the Help Center's) */
+.tx-mail { margin-top: 22px; color: var(--text-3); font-size: var(--fs-small); }
+.tx-mail a { color: var(--champ-l); overflow-wrap: anywhere; }
+.tx-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 18px; }
+.tx-msg__bubble--code { margin: 10px auto 0; max-width: 380px; }
