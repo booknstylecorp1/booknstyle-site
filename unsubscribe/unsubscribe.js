@@ -2,8 +2,8 @@
 // The email's link brings the signed key (?k=). Opening the page changes
 // nothing; only a tap on Unsubscribe POSTs the key to the
 // marketing-unsubscribe edge function (deployed with --no-verify-jwt), which
-// turns off tips, updates and offers for that one account. Booking, payment
-// and account emails are not affected.
+// stops all promotional emails from BookNStyle for that one account (u1.,
+// migration 330). Booking, receipt and account emails are not affected.
 (() => {
   'use strict';
   const API_URL = 'https://ebrxekhmlxlccuvcwiwb.supabase.co/functions/v1/marketing-unsubscribe';
@@ -56,7 +56,7 @@
       backIsMain();
       return;
     }
-    show("You're unsubscribed", "You won't get any more tips, updates or offers from BookNStyle by email. Emails about your bookings, payments and account still come. Questions? Email support@booknstyle.com.");
+    show("You're unsubscribed", "All promotional emails from BookNStyle are stopped. Emails about your bookings, receipts and account still come. Questions? Email support@booknstyle.com.");
     unsub.hidden = true;
     backIsMain();
   };
