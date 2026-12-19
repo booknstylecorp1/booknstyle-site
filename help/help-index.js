@@ -417,14 +417,14 @@ window.BNS_HELP_INDEX = [
  },
  {
   "q": "Can I ask clients questions before a visit?",
-  "a": "Yes. Add an intake form for what you need to know ahead of time, such as allergies or past treatments. Intake forms are under Account on the You tab.",
+  "a": "Yes. Add an intake form for what you need to know ahead of time, such as allergies or past treatments. Intake forms are under Booking rules on the You tab.",
   "t": "Services and photos",
   "g": "For pros",
   "u": "pros/services/#can-i-ask-clients-questions-before-a-visit"
  },
  {
   "q": "Can I require a photo ID?",
-  "a": "Yes. For age-restricted services, turn on Require photo ID to book, under Account on the You tab, and still check ID in person. Use a client's ID photo only for that booking, and never save a copy outside the app.",
+  "a": "Yes. For age-restricted services, turn on Require photo ID to book, under Booking rules on the You tab, and still check ID in person. Use a client's ID photo only for that booking, and never save a copy outside the app.",
   "t": "Services and photos",
   "g": "For pros",
   "u": "pros/services/#can-i-require-a-photo-id"
@@ -466,7 +466,7 @@ window.BNS_HELP_INDEX = [
  },
  {
   "q": "Can clients reschedule on their own?",
-  "a": "Yes, once per booking, free, to another open time on your calendar, until your reschedule cutoff. The cutoff is 24 hours before the appointment unless you change it: on the You tab, tap Edit and pick your Reschedule cutoff below your cancellation policy. A rescheduled booking keeps its booking fee and any deposit.",
+  "a": "Yes, once per booking, free, to another open time on your calendar, until your reschedule cutoff. The cutoff is 24 hours before the appointment unless you change it: on the You tab, open Booking rules and tap Reschedule cutoff. A rescheduled booking keeps its booking fee and any deposit.",
   "t": "Hours and availability",
   "g": "For pros",
   "u": "pros/hours/#can-clients-reschedule-on-their-own"
@@ -480,7 +480,7 @@ window.BNS_HELP_INDEX = [
  },
  {
   "q": "How do I set my cancellation policy?",
-  "a": "On the You tab, tap Edit and write your cancellation policy in plain words, then pick your Reschedule cutoff below it. Clients see your policy on the booking screen and agree to it before they book. If you don't write one, the BookNStyle default shown on the booking screen applies.",
+  "a": "On the You tab, open Booking rules, tap Cancellation policy and write it in plain words. Reschedule cutoff is the row below it. Clients see your policy on the booking screen and agree to it before they book. If you don't write one, the BookNStyle default shown on the booking screen applies.",
   "t": "Policies, fees and disputes",
   "g": "For pros",
   "u": "pros/policies/#how-do-i-set-my-cancellation-policy"
