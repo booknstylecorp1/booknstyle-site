@@ -333,7 +333,7 @@ window.BNS_HELP_INDEX = [
  },
  {
   "q": "Can I change my mind about a photo?",
-  "a": "Yes. Open your Check-in record and tap Take back my OK. The photos are then removed, unless a payment dispute has started. In that case they are kept for it until it ends.",
+  "a": "Yes. Open your Check-in record and tap Take back my OK. The photos are then removed, unless a payment dispute has started. In that case we keep them until 120 days after it closes.",
   "t": "Arriving at your visit",
   "g": "For clients",
   "u": "clients/arrival/#can-i-change-my-mind-about-a-photo"
