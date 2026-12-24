@@ -984,14 +984,14 @@ window.BNS_HELP_INDEX = [
  },
  {
   "q": "What messages does BookNStyle send?",
-  "a": "Messages about your bookings: confirmations, reminders, reschedule requests, waitlist alerts and receipts, by push notification and email. You are also told whenever a fee or a refund is made on your card.",
+  "a": "Messages about your bookings: confirmations, reminders, reschedule requests, waitlist alerts and receipts, by push notification and email. Clients can also turn on texts about their bookings. You are also told whenever a fee or a refund is made on your card.",
   "t": "Reminders and notifications",
   "g": "For everyone",
   "u": "notifications/#what-messages-does-booknstyle-send"
  },
  {
   "q": "Do you send text messages?",
-  "a": "No. We do not send text messages today. If we add them, we will ask for your consent first, and you will be able to stop them at any time by replying STOP.",
+  "a": "Yes, about bookings, if you are a client and turn them on. Texts stay off until you do, and you can stop them at any time by replying STOP. See Text messages.",
   "t": "Reminders and notifications",
   "g": "For everyone",
   "u": "notifications/#do-you-send-text-messages"
@@ -1009,6 +1009,104 @@ window.BNS_HELP_INDEX = [
   "t": "Reminders and notifications",
   "g": "For everyone",
   "u": "notifications/#can-i-turn-off-marketing-emails"
+ },
+ {
+  "q": "What does BookNStyle text me about?",
+  "a": "If you turn on booking texts, we text you a confirmation when you book, a reminder before the appointment, and a notice when your pro suggests a new time or cancels. That is up to 5 texts per booking. Reminders to book again are a separate choice, up to 2 a month, once they are offered to you. They are marketing texts. Texts are for clients. Pros hear about their bookings by push notification and email.",
+  "t": "Text messages",
+  "g": "For everyone",
+  "u": "texts/#what-does-booknstyle-text-me-about"
+ },
+ {
+  "q": "How do I turn texts on?",
+  "a": "Check Text me booking updates when you book, or open You, then Notification settings, and look for Text messages. We text you a 6 digit code to check that the number is yours. Texts start after you enter it. The code works for 10 minutes. The box always starts unchecked. Booking works the same with or without texts, and agreeing to texts is never a condition of a purchase.",
+  "t": "Text messages",
+  "g": "For everyone",
+  "u": "texts/#how-do-i-turn-texts-on"
+ },
+ {
+  "q": "Which phone numbers work?",
+  "a": "US mobile numbers.",
+  "t": "Text messages",
+  "g": "For everyone",
+  "u": "texts/#which-phone-numbers-work"
+ },
+ {
+  "q": "When do reminder texts come?",
+  "a": "About 24 hours before your appointment, or about 2 hours before for a booking made on short notice. We send reminders only from 8 AM to 9 PM where your appointment is, so an early one may come the evening before.",
+  "t": "Text messages",
+  "g": "For everyone",
+  "u": "texts/#when-do-reminder-texts-come"
+ },
+ {
+  "q": "How do I stop texts?",
+  "a": "Reply STOP to any text from us. All BookNStyle texts stop, and we reply: \"BookNStyle: You're unsubscribed and won't get more texts. Reply START to get booking texts again.\" STOPALL, UNSUBSCRIBE, CANCEL, END and QUIT work too. You can also turn texts off in the app: open You, then Notification settings.",
+  "t": "Text messages",
+  "g": "For everyone",
+  "u": "texts/#how-do-i-stop-texts"
+ },
+ {
+  "q": "Does replying CANCEL cancel my appointment?",
+  "a": "No. It only stops our texts. If you write a longer message with the word cancel, we may ask if you want to stop all texts. To cancel or move an appointment, open the booking in the app. See Cancel or reschedule.",
+  "t": "Text messages",
+  "g": "For everyone",
+  "u": "texts/#does-replying-cancel-cancel-my-appointment"
+ },
+ {
+  "q": "How do I get texts again?",
+  "a": "Reply START and booking texts come back. We reply: \"BookNStyle: Booking texts are back on. Msg and data rates may apply. Reply HELP for help, STOP to opt out.\" Reminders to book again stay off until you check that box again in the app.",
+  "t": "Text messages",
+  "g": "For everyone",
+  "u": "texts/#how-do-i-get-texts-again"
+ },
+ {
+  "q": "What does HELP do?",
+  "a": "We reply with how to reach us: \"BookNStyle: Help at booknstyle.com/help or support@booknstyle.com. We reply within 1 business day. Msg and data rates may apply. Reply STOP to opt out.\"",
+  "t": "Text messages",
+  "g": "For everyone",
+  "u": "texts/#what-does-help-do"
+ },
+ {
+  "q": "Can I reply to a text to reach my pro?",
+  "a": "No. This number can't read other replies. Message your pro in the app.",
+  "t": "Text messages",
+  "g": "For everyone",
+  "u": "texts/#can-i-reply-to-a-text-to-reach-my-pro"
+ },
+ {
+  "q": "What does it cost?",
+  "a": "BookNStyle does not charge for texts. Your phone company's message and data rates may apply.",
+  "t": "Text messages",
+  "g": "For everyone",
+  "u": "texts/#what-does-it-cost"
+ },
+ {
+  "q": "How do I change the number?",
+  "a": "Open You, then Edit profile, and change your mobile number. Texts stop when the number changes, so then open Notification settings and turn them on again. We check the new number with a code.",
+  "t": "Text messages",
+  "g": "For everyone",
+  "u": "texts/#how-do-i-change-the-number"
+ },
+ {
+  "q": "Why does my text say appointment and not the service?",
+  "a": "For some services, such as massage, we leave the service name out of the text to keep it private. The details are in the app.",
+  "t": "Text messages",
+  "g": "For everyone",
+  "u": "texts/#why-does-my-text-say-appointment-and-not-the-service"
+ },
+ {
+  "q": "Is a text really from BookNStyle?",
+  "a": "Every text from us names BookNStyle. We never ask you to reply with a code, a password or a card number. If a text looks wrong, don't tap its link. Open the app, or email support@booknstyle.com.",
+  "t": "Text messages",
+  "g": "For everyone",
+  "u": "texts/#is-a-text-really-from-booknstyle"
+ },
+ {
+  "q": "Do you share my number for marketing?",
+  "a": "No. Your mobile number and your text choices are not shared with anyone for their marketing. They go only to the providers that deliver our messages. See how our texts work, the Terms and the Privacy Policy.",
+  "t": "Text messages",
+  "g": "For everyone",
+  "u": "texts/#do-you-share-my-number-for-marketing"
  },
  {
   "q": "How do I change my email or name?",
