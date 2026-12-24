@@ -283,6 +283,69 @@ window.BNS_HELP_INDEX = [
   "u": "clients/cancel-reschedule/#what-happens-if-my-pro-cancels"
  },
  {
+  "q": "What is an arrival code?",
+  "a": "Some pros check clients in at the chair. When your visit has a code, the booking in your app shows 4 digits from 15 minutes before the start. Show them to your pro when you sit down, and your visit is recorded for both of you.",
+  "t": "Arriving at your visit",
+  "g": "For clients",
+  "u": "clients/arrival/#what-is-an-arrival-code"
+ },
+ {
+  "q": "How do I check in?",
+  "a": "Open your booking in the app. If you see an arrival code, show it to your pro, or tap Show QR and let them scan it with their phone camera. Your pro may show you a QR code instead. Point your phone's camera at it, then tap the button that says you are with your pro now. If you see I'm here, tap it when you arrive and your pro can confirm.",
+  "t": "Arriving at your visit",
+  "g": "For clients",
+  "u": "clients/arrival/#how-do-i-check-in"
+ },
+ {
+  "q": "Is it safe to share my code by phone or message?",
+  "a": "No. Show it in person only, when you are with your pro. A pro should never ask you to send it.",
+  "t": "Arriving at your visit",
+  "g": "For clients",
+  "u": "clients/arrival/#is-it-safe-to-share-my-code-by-phone-or-message"
+ },
+ {
+  "q": "Why don't I see a code?",
+  "a": "Many visits don't need one. Your pro chooses when to ask. Codes also aren't used for some services, such as massage and other health related visits. Check that your app is up to date, and just greet your pro when you arrive. Check-in works from 15 minutes before the start until 30 minutes after.",
+  "t": "Arriving at your visit",
+  "g": "For clients",
+  "u": "clients/arrival/#why-dont-i-see-a-code"
+ },
+ {
+  "q": "What if my phone isn't with me or has no signal?",
+  "a": "If you opened your booking before you lost the signal, the code still works. If you can't show a code, your pro can check you in without one. You get a note when they do.",
+  "t": "Arriving at your visit",
+  "g": "For clients",
+  "u": "clients/arrival/#what-if-my-phone-isnt-with-me-or-has-no-signal"
+ },
+ {
+  "q": "What if a check-in is not right?",
+  "a": "Open the booking, then your Check-in record, and tap Not right? within 72 hours of the check-in. Tell us what happened. It is saved with the booking, and you can also tap Report a problem to reach support.",
+  "t": "Arriving at your visit",
+  "g": "For clients",
+  "u": "clients/arrival/#what-if-a-check-in-is-not-right"
+ },
+ {
+  "q": "Why does my pro ask about a photo?",
+  "a": "Some pros ask to add a photo of your finished look to the booking's record. It's your choice. Tap Booking record only to say yes, or No. You have 5 minutes to answer, and no answer means no photo. The photo stays private, is never posted, and is used only if there is a disagreement or a payment dispute about the visit. We keep it for 12 months, longer during a dispute.",
+  "t": "Arriving at your visit",
+  "g": "For clients",
+  "u": "clients/arrival/#why-does-my-pro-ask-about-a-photo"
+ },
+ {
+  "q": "Can I change my mind about a photo?",
+  "a": "Yes. Open your Check-in record and tap Take back my OK. The photos are then removed, unless a payment dispute has started. In that case they are kept for it until it ends.",
+  "t": "Arriving at your visit",
+  "g": "For clients",
+  "u": "clients/arrival/#can-i-change-my-mind-about-a-photo"
+ },
+ {
+  "q": "Does check-in record my location?",
+  "a": "No. Check-in doesn't use or save your location. It saves how you were checked in and when, with technical details such as the app version, a random ID for the app on each phone, and the IP address. If a charge for the visit is disputed, the record can be part of the answer sent to the bank. Our Privacy Policy says what we keep and for how long.",
+  "t": "Arriving at your visit",
+  "g": "For clients",
+  "u": "clients/arrival/#does-check-in-record-my-location"
+ },
+ {
   "q": "My pro didn't show up",
   "a": "Open Bookings, go to Past, and tap Pro didn't show? on the appointment. On a card booking it's there from the start time until 15 minutes after the scheduled end, and it pauses the card charge while our team checks with you and your pro.",
   "t": "Refunds and disputes",
@@ -528,6 +591,13 @@ window.BNS_HELP_INDEX = [
   "u": "pros/policies/#does-booknstyle-ever-charge-me-directly"
  },
  {
+  "q": "Can I mark a no-show after a check-in?",
+  "a": "No. Once a visit is checked in, it can't be marked a no-show. See What is arrival check-in?",
+  "t": "Policies, fees and disputes",
+  "g": "For pros",
+  "u": "pros/policies/#can-i-mark-a-no-show-after-a-check-in"
+ },
+ {
   "q": "How do I get paid?",
   "a": "Cash is paid to you in person. Stripe sends your card payments, tips and fees to your bank automatically, minus card processing, usually about 2 business days after your client's card is charged. Your first payout can take 7 to 14 days while Stripe sets up your account.",
   "t": "Getting paid and payouts",
@@ -645,6 +715,97 @@ window.BNS_HELP_INDEX = [
   "t": "Free days and the Pro plan",
   "g": "For pros",
   "u": "pros/pro-plan/#i-work-at-a-shop-do-i-need-my-own-plan"
+ },
+ {
+  "q": "What is Signature?",
+  "a": "Signature is a higher level of the BookNStyle Pro plan. It includes everything in Pro and adds: Arrival check-in with a code or a QR code, on the visits you choose. After photos for the booking record, only when your client says yes. Your check-in record added to your answer when a client disputes a charge. Private client notes and photos, earnings reports, insights, and priority support. Some parts may start later than others. Each one is part of Signature once the app shows it to you.",
+  "t": "Signature and arrival check-in",
+  "g": "For pros",
+  "u": "pros/signature/#what-is-signature"
+ },
+ {
+  "q": "What is arrival check-in?",
+  "a": "A quick record that your client arrived. At the chair, your client shows a 4 digit arrival code or a QR code from their BookNStyle app. You enter the code or scan the QR code with your phone camera, and the visit is recorded. The simpler kind is part of every Pro plan: your client taps I'm here, and you tap Yes, they're here.",
+  "t": "Signature and arrival check-in",
+  "g": "For pros",
+  "u": "pros/signature/#what-is-arrival-check-in"
+ },
+ {
+  "q": "How do I turn on the arrival code?",
+  "a": "On the You tab, open Booking rules, then Arrival check-in. Choose when to ask for the code, then tap Save. Off: no code. Clients can still tap I'm here, and you confirm. Smart: new clients, clients with a past no-show or dispute with you, and bookings at or above an amount you choose. Always: every visit with check-in. At a shop, the shop owner sets arrival check-in for the team.",
+  "t": "Signature and arrival check-in",
+  "g": "For pros",
+  "u": "pros/signature/#how-do-i-turn-on-the-arrival-code"
+ },
+ {
+  "q": "How do I check a client in?",
+  "a": "Open the booking, from 15 minutes before the start until 30 minutes after it. Then do one of these: Tap Enter code and type the 4 digits your client shows you. Point your phone's camera at your client's QR code. Tap Enter code, then Show my QR code, and ask your client to point their phone's camera at it. They tap once to check in. Each QR code works once and only for about a minute. Never enter a code for a client who is not with you.",
+  "t": "Signature and arrival check-in",
+  "g": "For pros",
+  "u": "pros/signature/#how-do-i-check-a-client-in"
+ },
+ {
+  "q": "What if my client can't show a code?",
+  "a": "Tap No code and choose why: no phone with them, no signal, couldn't find the code, or something else. Use it only when your client is with you. They get a note and can tell us if it's not right. After 5 wrong tries the code pad locks for that visit, and you can still check your client in without a code. A check-in without a code is recorded that way. It doesn't count as a check-in with a code.",
+  "t": "Signature and arrival check-in",
+  "g": "For pros",
+  "u": "pros/signature/#what-if-my-client-cant-show-a-code"
+ },
+ {
+  "q": "What if I have no signal?",
+  "a": "You can still enter the code. It's saved on your phone with the time and sends when you are back online. It counts if it reaches us within 24 hours after the check-in time ends.",
+  "t": "Signature and arrival check-in",
+  "g": "For pros",
+  "u": "pros/signature/#what-if-i-have-no-signal"
+ },
+ {
+  "q": "Why does a visit have no code?",
+  "a": "Your setting may not ask for one, your client may not have a BookNStyle account, or one of you may need to update the app. Greet them when they arrive, as you do today. Arrival check-in and after photos also aren't offered for health related visits: massage, pregnancy related, Injectables and IV, and services whose name or description mentions things like Brazilian or bikini waxing, acne, scars, hair loss, scalp micropigmentation or microneedling. This is not a full list. If most of your services are like these, consider that before you choose Signature.",
+  "t": "Signature and arrival check-in",
+  "g": "For pros",
+  "u": "pros/signature/#why-does-a-visit-have-no-code"
+ },
+ {
+  "q": "Does a check-in record win a dispute?",
+  "a": "No one can promise that. A check-in record helps your answer to a dispute. The bank still decides. With Signature, a lost dispute has no repeat case fee when the visit was checked in with the arrival code or a QR code while your Signature plan was active, or your free month included it. A check-in with I'm here, or without a code, doesn't count for this. The Terms have the full rule.",
+  "t": "Signature and arrival check-in",
+  "g": "For pros",
+  "u": "pros/signature/#does-a-check-in-record-win-a-dispute"
+ },
+ {
+  "q": "How do after photos work?",
+  "a": "Turn them on in Arrival check-in. You can ask from the start of the visit until 2 hours after it ends. First you confirm that the person in the chair is the account holder and 18 or older. Your client then has 5 minutes to answer in their app. If they say no, or don't answer, no photo is added. If they say yes, add up to 3 photos you took at that visit from your phone within 2 hours. They stay private with the booking for 12 months, longer during a dispute, and are used only for a disagreement or a payment dispute. Never post them or use them in your portfolio or marketing.",
+  "t": "Signature and arrival check-in",
+  "g": "For pros",
+  "u": "pros/signature/#how-do-after-photos-work"
+ },
+ {
+  "q": "Where are my notes, reports and insights?",
+  "a": "Notes and photos is on your client's page and on their bookings. Your notes are private to you. Keep health information out of them. Photos are kept only after your client says yes in the app, and your client can see them, delete them and take back their OK. Reports and insights are on Earnings. They are a summary for your own bookkeeping, not a tax form or tax advice.",
+  "t": "Signature and arrival check-in",
+  "g": "For pros",
+  "u": "pros/signature/#where-are-my-notes-reports-and-insights"
+ },
+ {
+  "q": "Does my free month include Signature?",
+  "a": "If you are new to BookNStyle, your one free month includes the Signature features the app shows you, except priority support.",
+  "t": "Signature and arrival check-in",
+  "g": "For pros",
+  "u": "pros/signature/#does-my-free-month-include-signature"
+ },
+ {
+  "q": "What does priority support mean?",
+  "a": "We answer requests from pros on a paid Signature plan first. Our reply times stay the same for everyone: emails within 1 business day, and safety reports within 24 hours.",
+  "t": "Signature and arrival check-in",
+  "g": "For pros",
+  "u": "pros/signature/#what-does-priority-support-mean"
+ },
+ {
+  "q": "What happens when my Signature plan ends?",
+  "a": "Codes are no longer asked for on your visits. Clients can still tap I'm here, and you can confirm. You can still read and delete the notes and photos you kept.",
+  "t": "Signature and arrival check-in",
+  "g": "For pros",
+  "u": "pros/signature/#what-happens-when-my-signature-plan-ends"
  },
  {
   "q": "Where is my booking link?",
