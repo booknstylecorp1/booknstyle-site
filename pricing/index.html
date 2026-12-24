@@ -35,7 +35,7 @@
 
   <link rel="preload" href="../assets/fonts/ibarra-real-nova.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/ibarra-real-nova-italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../styles.css?v=20261211b">
+  <link rel="stylesheet" href="../styles.css?v=20261224c">
   <link rel="stylesheet" href="pricing.css?v=20261211b">
   <script>document.documentElement.classList.add('js');</script>
   <!-- main.js: header, menu, scroll reveal and the store links, as on the home page. prices.js: the chair picker. -->
@@ -108,7 +108,7 @@
       <div class="container pr-hero__inner">
         <p class="eyebrow reveal"><span class="eyebrow__rule"></span>Pricing<span class="eyebrow__rule"></span></p>
         <h1 class="title pr-hero__title reveal" id="pricing-title" style="--d:.06s">Plans for pros <em>and shops.</em></h1>
-        <p class="lead pr-hero__lead reveal" style="--d:.12s">BookNStyle is free to download. Independent pros choose BookNStyle Pro. Salons and shops choose a Shop plan sized to their team.</p>
+        <p class="lead pr-hero__lead reveal" style="--d:.12s">BookNStyle is free to download. Independent pros choose BookNStyle Pro or Signature. Salons and shops choose a Shop plan sized to their team.</p>
         <ul class="pr-jump reveal" style="--d:.18s" role="list" aria-label="Plans on this page">
           <li><a class="pr-jump__link" href="#pro-plan"><span class="pr-jump__k">For pros</span><span class="pr-jump__v">BookNStyle Pro</span></a></li>
           <li><a class="pr-jump__link" href="#shop-plan"><span class="pr-jump__k">For shops</span><span class="pr-jump__v">Shop plan</span></a></li>
@@ -162,6 +162,64 @@
               <a class="btn btn--gold" href="#download">Get the app<svg class="btn__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
               <a class="plan__alt" href="https://app.booknstyle.com/pro/">Already a pro? Pay online</a>
               <p class="plan__hint">Make your pro account in the app, then start your plan here or in the app.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- BookNStyle Signature (Dec 24 2026), word for word as on the home page. PUBLISH ONLY AFTER Signature
+             is open for every pro (apply-310-signature.sh with on). $30 a month or $324 a year (10%, $36 less than
+             twelve months), plus tax: lib/legal.ts and the billing page. The list is assets/signature.js on
+             app.booknstyle.com, the app's own list (lib/signatureText.ts): change them together. Rules: a check-in
+             record helps an answer, the bank decides, and nothing here promises more; not for health related visits;
+             sold in the US, in the iPhone app and on the website, never in the Android app. -->
+        <section class="plan sig pr-plan reveal" id="signature" aria-labelledby="signature-title">
+          <div class="plan__card sig__card">
+            <div class="sig__intro">
+              <p class="plan__badge"><svg aria-hidden="true"><use href="#spark"/></svg>New</p>
+              <h2 class="plan__title sig__title" id="signature-title">BookNStyle <em>Signature</em></h2>
+              <p class="plan__lead">Everything in Pro, plus arrival check-in: a simple record that your client was in your chair, made in about 5 seconds.</p>
+              <ul class="plan__prices sig__prices" role="list" aria-label="Signature plan prices">
+                <li class="price">
+                  <span class="price__label">Monthly</span>
+                  <span class="price__amount"><strong>$30</strong> a month</span>
+                </li>
+                <li class="price price--best">
+                  <span class="price__label">Yearly</span>
+                  <span class="price__amount"><strong>$324</strong> a year</span>
+                  <span class="price__save">Save $36 (10%)</span>
+                  <span class="price__note">vs $360 billed monthly</span>
+                </li>
+              </ul>
+              <p class="plan__fine">Website prices, plus applicable tax.</p>
+            </div>
+            <figure class="sig__pass">
+              <div class="sig__glass">
+                <p class="sig__k">Your arrival code</p>
+                <p class="sig__code" aria-label="4, 8, 2, 7"><span aria-hidden="true">4</span><span aria-hidden="true">8</span><span aria-hidden="true">2</span><span aria-hidden="true">7</span></p>
+                <p class="sig__line">Show Sienna this code at the chair.</p>
+                <p class="sig__done"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Checked in at 2:02&nbsp;PM</p>
+              </div>
+              <figcaption class="sample-note">Example of a client's arrival code</figcaption>
+            </figure>
+            <div class="sig__more">
+              <h3 class="sig__h">What Signature adds</h3>
+              <ul class="sig__list" role="list">
+                <li><b>A code or a QR at the chair.</b> Your client shows a 4 digit code or a QR in their app. You enter it or scan it.</li>
+                <li><b>You choose which visits.</b> Smart asks for new clients, clients with a past <span class="calc__nw">no-show</span> or dispute with you, and bookings at or above your amount. Always asks on every visit with check-in.</li>
+                <li><b>An after photo, if your client says yes.</b> It stays private, with the booking record.</li>
+                <li><b>Your check-in in a dispute answer.</b> If a client disputes a charge, the record is added to your answer.</li>
+                <li><b>No repeat case fee on a lost dispute</b> when the visit was checked in with the code or QR. The fee only applies from the third dispute in 90 days.</li>
+                <li class="sig__honest">A check-in record helps your answer to a dispute. The bank still decides.</li>
+              </ul>
+            </div>
+            <div class="plan__cta">
+              <a class="btn btn--gold" href="https://app.booknstyle.com/pro/?tier=signature">Choose Signature<svg class="btn__arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <p class="shops__hint">Sign in with your pro account. New here? <a class="sig__link" href="#download">Get the app</a> first.</p>
+            </div>
+            <div class="sig__know">
+              <p>New pro? Your free month already includes Signature, except priority support.</p>
+              <p>For pros in the US. Choose it on our website or in the iPhone app, where the App Store shows its price. Signature isn't sold in the Android app.</p>
+              <p>Arrival check-in and after photos aren't offered for health related visits: massage, pregnancy related, Injectables and IV, and services whose name or description mentions things like Brazilian or bikini waxing, acne, scars, hair loss, scalp micropigmentation or microneedling. The repeat case fee exception doesn't apply to those visits. If most of your visits are like these, Pro may suit you better.</p>
             </div>
           </div>
         </section>
