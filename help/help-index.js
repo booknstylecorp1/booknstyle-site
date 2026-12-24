@@ -109,7 +109,7 @@ window.BNS_HELP_INDEX = [
  },
  {
   "q": "Can a pro require a photo ID?",
-  "a": "Yes. For some services, such as age-restricted ones, a pro can ask for a photo of your ID when you book. Your pro can see it only until the booking is cancelled or 7 days after the appointment ends, and it is deleted automatically 30 days after the appointment. Your pro may still check your ID in person.",
+  "a": "Yes. For some services, such as ones with an age limit, a pro can ask for a photo of your ID when you book. Your pro can see it only until the booking is cancelled or 7 days after the appointment ends, and it is deleted automatically 30 days after the appointment. Your pro may still check your ID in person.",
   "t": "Booking and the booking fee",
   "g": "For clients",
   "u": "clients/booking/#can-a-pro-require-a-photo-id"
@@ -123,7 +123,7 @@ window.BNS_HELP_INDEX = [
  },
  {
   "q": "Which cards can I use?",
-  "a": "Most credit, debit and prepaid cards with a Visa, Mastercard, Discover or American Express logo. On iPhone, Apple Pay where the app offers it, for the booking fee. Pay-over-time methods are not offered.",
+  "a": "Most credit, debit and prepaid cards with a Visa, Mastercard, Discover or American Express logo. On iPhone, Apple Pay where the app offers it, for the booking fee. Pay over time methods are not offered.",
   "t": "Payments and cards",
   "g": "For clients",
   "u": "clients/payments/#which-cards-can-i-use"
@@ -151,7 +151,7 @@ window.BNS_HELP_INDEX = [
  },
  {
   "q": "When can my saved card be charged later?",
-  "a": "Only for two things: the service price of a booking you made, at the times above, and a late-cancellation or no-show fee from your pro, under their policy, within 72 hours. You're told by push notification and email whenever a fee is charged.",
+  "a": "Only for two things: the service price of a booking you made, at the times above, and a late cancellation or no-show fee from your pro, under their policy, within 72 hours. You're told by push notification and email whenever a fee is charged.",
   "t": "Payments and cards",
   "g": "For clients",
   "u": "clients/payments/#when-can-my-saved-card-be-charged-later"
@@ -186,7 +186,7 @@ window.BNS_HELP_INDEX = [
  },
  {
   "q": "Why do some pros take a deposit?",
-  "a": "Pros can ask for a deposit on long or in-demand services to protect their time. Each pro decides, service by service, whether a deposit is needed and how much it is.",
+  "a": "Pros can ask for a deposit on long or popular services to protect their time. Each pro decides, service by service, whether a deposit is needed and how much it is.",
   "t": "Deposits",
   "g": "For clients",
   "u": "clients/deposits/#why-do-some-pros-take-a-deposit"
@@ -220,8 +220,8 @@ window.BNS_HELP_INDEX = [
   "u": "clients/deposits/#what-happens-to-my-deposit-if-i-reschedule"
  },
  {
-  "q": "Can a late-cancellation fee be charged on top of a deposit?",
-  "a": "A pro may charge a late-cancellation or no-show fee under their policy, but a fee and a deposit the pro keeps are never more than the service price together.",
+  "q": "Can a late cancellation fee be charged on top of a deposit?",
+  "a": "A pro may charge a late cancellation or no-show fee under their policy, but a fee and a deposit the pro keeps are never more than the service price together.",
   "t": "Deposits",
   "g": "For clients",
   "u": "clients/deposits/#can-a-late-cancellation-fee-be-charged-on-top-of-a-deposit"
@@ -249,27 +249,27 @@ window.BNS_HELP_INDEX = [
  },
  {
   "q": "How do I cancel?",
-  "a": "Open Bookings, find the appointment and tap Cancel. Each pro sets their own cancellation policy. It is shown on the booking screen before you book, and again when you cancel. If a late-cancellation fee applies, the app tells you the amount before you confirm.",
+  "a": "Open Bookings, find the appointment and tap Cancel. Each pro sets their own cancellation policy. It is shown on the booking screen before you book, and again when you cancel. If a late cancellation fee applies, the app tells you the amount before you confirm.",
   "t": "Cancellations and reschedules",
   "g": "For clients",
   "u": "clients/cancel-reschedule/#how-do-i-cancel"
  },
  {
-  "q": "What is the late-cancellation and no-show policy?",
-  "a": "Each pro writes their own, and you agree to it when you book. If a pro hasn't written one, the BookNStyle default applies: if you cancel within 24 hours of your appointment, or don't show up, your pro may charge a late-cancellation or no-show fee of up to the full service price, within 72 hours.",
+  "q": "What is the late cancellation and no-show policy?",
+  "a": "Each pro writes their own, and you agree to it when you book. If a pro hasn't written one, the BookNStyle default applies: if you cancel within 24 hours of your appointment, or don't show up, your pro may charge a late cancellation or no-show fee of up to the full service price, within 72 hours.",
   "t": "Cancellations and reschedules",
   "g": "For clients",
   "u": "clients/cancel-reschedule/#what-is-the-late-cancellation-and-no-show-policy"
  },
  {
   "q": "Is there a grace period after booking?",
-  "a": "Yes. If you cancel within 10 minutes of booking, while the appointment is more than 1 hour away, no late-cancellation fee is charged. The booking fee is not refunded.",
+  "a": "Yes. If you cancel within 10 minutes of booking, while the appointment is more than 1 hour away, no late cancellation fee is charged. The booking fee is not refunded.",
   "t": "Cancellations and reschedules",
   "g": "For clients",
   "u": "clients/cancel-reschedule/#is-there-a-grace-period-after-booking"
  },
  {
-  "q": "How much can a late-cancellation or no-show fee be?",
+  "q": "How much can a late cancellation or no-show fee be?",
   "a": "Your pro decides whether to charge one and how much, under their policy, up to the full service price less any deposit they keep. It can only be charged within 72 hours of the cancellation or missed appointment, and you're told by push notification and email if it is.",
   "t": "Cancellations and reschedules",
   "g": "For clients",
@@ -305,7 +305,7 @@ window.BNS_HELP_INDEX = [
  },
  {
   "q": "Can my pro refund me?",
-  "a": "Yes. Your pro can refund all or part of a deposit they kept or a late-cancellation fee they charged. You are notified when they do.",
+  "a": "Yes. Your pro can refund all or part of a deposit they kept or a late cancellation fee they charged. You are notified when they do.",
   "t": "Refunds and disputes",
   "g": "For clients",
   "u": "clients/refunds-disputes/#can-my-pro-refund-me"
@@ -424,7 +424,7 @@ window.BNS_HELP_INDEX = [
  },
  {
   "q": "Can I require a photo ID?",
-  "a": "Yes. For age-restricted services, turn on Require photo ID to book, under Booking rules on the You tab, and still check ID in person. Use a client's ID photo only for that booking, and never save a copy outside the app.",
+  "a": "Yes. For services with an age limit, turn on Require photo ID to book, under Booking rules on the You tab, and still check ID in person. Use a client's ID photo only for that booking, and never save a copy outside the app.",
   "t": "Services and photos",
   "g": "For pros",
   "u": "pros/services/#can-i-require-a-photo-id"
@@ -486,7 +486,7 @@ window.BNS_HELP_INDEX = [
   "u": "pros/policies/#how-do-i-set-my-cancellation-policy"
  },
  {
-  "q": "When can I charge a late-cancellation or no-show fee?",
+  "q": "When can I charge a late cancellation or no-show fee?",
   "a": "When a client cancels within 24 hours of the start time, or doesn't show up and you record a no-show. It's your choice, within 72 hours, in any amount up to the full service price less any deposit you keep, in line with your policy. A fee should be a fair estimate of what the late cancellation or no-show cost you, not a penalty. BookNStyle takes no cut; Stripe's card processing fee applies.",
   "t": "Policies, fees and disputes",
   "g": "For pros",
@@ -501,7 +501,7 @@ window.BNS_HELP_INDEX = [
  },
  {
   "q": "Can I refund a client?",
-  "a": "Yes. You can refund all or part of a deposit you kept or a late-cancellation fee you charged, from the booking in the app. Refunds come from your Stripe account, and the client is notified.",
+  "a": "Yes. You can refund all or part of a deposit you kept or a late cancellation fee you charged, from the booking in the app. Refunds come from your Stripe account, and the client is notified.",
   "t": "Policies, fees and disputes",
   "g": "For pros",
   "u": "pros/policies/#can-i-refund-a-client"
@@ -543,14 +543,14 @@ window.BNS_HELP_INDEX = [
  },
  {
   "q": "How do I set up card payments?",
-  "a": "Complete Stripe's setup and identity check in the app. You need it before you take card or deposit bookings. Cash bookings don't need a Stripe account, but deposits, late-cancellation fees and tips do.",
+  "a": "Complete Stripe's setup and identity check in the app. You need it before you take card or deposit bookings. Cash bookings don't need a Stripe account, but deposits, late cancellation fees and tips do.",
   "t": "Getting paid and payouts",
   "g": "For pros",
   "u": "pros/getting-paid/#how-do-i-set-up-card-payments"
  },
  {
   "q": "Does BookNStyle take a commission?",
-  "a": "No. BookNStyle takes no commission on your service prices, deposits, tips, or late-cancellation and no-show fees. Stripe charges its standard card processing fee on each card payment to you. When a client pays you in cash, you keep 100% of the service price.",
+  "a": "No. BookNStyle takes no commission on your service prices, deposits, tips, or late cancellation and no-show fees. Stripe charges its standard card processing fee on each card payment to you. When a client pays you in cash, you keep 100% of the service price.",
   "t": "Getting paid and payouts",
   "g": "For pros",
   "u": "pros/getting-paid/#does-booknstyle-take-a-commission"
@@ -655,14 +655,14 @@ window.BNS_HELP_INDEX = [
  },
  {
   "q": "How do I bring my clients over?",
-  "a": "Tap Bring your clients on your Studio. It has a ready text for your regulars, a line for your bio, Story designs, and your QR code. Share them once you are live, so your clients can book you right away.",
+  "a": "Tap Bring your clients on your Studio. It has your link to copy, steps for putting it in your Instagram and TikTok profiles, ready posts and Story designs, a text for your regulars, and a QR poster to print. Share them once you are live, so your clients can book you right away.",
   "t": "Sharing your link",
   "g": "For pros",
   "u": "pros/sharing/#how-do-i-bring-my-clients-over"
  },
  {
   "q": "What should I put in my Instagram or TikTok bio?",
-  "a": "Your booking link. Bring your clients has a ready line for your bio: tap Copy for your bio and paste it into your profile.",
+  "a": "Your booking link. On your Studio, tap Bring your clients, then Copy link. Instagram: open your profile and tap Edit profile, then Links. Add your link and save. TikTok: open your profile and tap Edit profile. Add your link where it says Links or Website, and save. TikTok shows a link only on some accounts, such as business accounts or accounts with enough followers. No link spot yet? Put your link in your bio text for now, so clients can type it in. At a shop, your own link is on your Today tab: tap Copy for your bio and paste it into your profile.",
   "t": "Sharing your link",
   "g": "For pros",
   "u": "pros/sharing/#what-should-i-put-in-my-instagram-or-tiktok-bio"
@@ -816,7 +816,7 @@ window.BNS_HELP_INDEX = [
  },
  {
   "q": "When do I get appointment reminders?",
-  "a": "Clients and pros both get reminders 48 hours and 24 hours before an appointment, when there is time for them. For a booking made less than a day ahead, a reminder comes 2 hours before instead. Reminders arrive as a push notification and in the app's notification list, and clients also get the 24-hour reminder by email.",
+  "a": "Clients and pros both get reminders 48 hours and 24 hours before an appointment, when there is time for them. For a booking made less than a day ahead, a reminder comes 2 hours before instead. Reminders arrive as a push notification and in the app's notification list, and clients also get the 24 hour reminder by email.",
   "t": "Reminders and notifications",
   "g": "For everyone",
   "u": "notifications/#when-do-i-get-appointment-reminders"
@@ -865,14 +865,14 @@ window.BNS_HELP_INDEX = [
  },
  {
   "q": "What happens to my upcoming bookings if I delete my account?",
-  "a": "They are cancelled first. A client's bookings are cancelled as if the client cancelled them, without a late-cancellation fee, and the booking fee is not refunded. A pro's bookings are cancelled as pro cancellations: clients are told, deposits are refunded in full, and each client gets a booking credit.",
+  "a": "They are cancelled first. A client's bookings are cancelled as if the client cancelled them, without a late cancellation fee, and the booking fee is not refunded. A pro's bookings are cancelled as pro cancellations: clients are told, deposits are refunded in full, and each client gets a booking credit.",
   "t": "Account and privacy",
   "g": "For everyone",
   "u": "account/#what-happens-to-my-upcoming-bookings-if-i-delete-my-account"
  },
  {
   "q": "Why can't I delete my account yet?",
-  "a": "A few things must finish first, such as a booking within 24 hours of its start, a visit that hasn't been charged yet, a pro's 72-hour window to charge a fee, an open card dispute, or an unpaid charge. The app tells you what is holding the deletion and when you can delete.",
+  "a": "A few things must finish first, such as a booking within 24 hours of its start, a visit that hasn't been charged yet, a pro's 72 hour window to charge a fee, an open card dispute, or an unpaid charge. The app tells you what is holding the deletion and when you can delete.",
   "t": "Account and privacy",
   "g": "For everyone",
   "u": "account/#why-cant-i-delete-my-account-yet"
@@ -914,14 +914,14 @@ window.BNS_HELP_INDEX = [
  },
  {
   "q": "How do I report someone?",
-  "a": "In a chat, tap the three-dot menu at the top right to report the person, or press and hold a single message to report it. On a pro's page, tap the three-dot menu to report the profile. Each review has a Report link, and you can press and hold a portfolio photo to report it. A problem with a booking? Tap Report a problem on the appointment.",
+  "a": "In a chat, tap the menu with three dots at the top right to report the person, or press and hold a single message to report it. On a pro's page, tap the menu with three dots to report the profile. Each review has a Report link, and you can press and hold a portfolio photo to report it. A problem with a booking? Tap Report a problem on the appointment.",
   "t": "Safety and reporting",
   "g": "For everyone",
   "u": "safety/#how-do-i-report-someone"
  },
  {
   "q": "How do I block someone?",
-  "a": "In a chat or on a pro's page, tap the three-dot menu and choose to block. Blocked people can't message you or book with you. You can unblock them under You, Privacy & security, Blocked users.",
+  "a": "In a chat or on a pro's page, tap the menu with three dots and choose to block. Blocked people can't message you or book with you. You can unblock them under You, Privacy & security, Blocked users.",
   "t": "Safety and reporting",
   "g": "For everyone",
   "u": "safety/#how-do-i-block-someone"
