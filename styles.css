@@ -486,10 +486,11 @@ a.store-badge:hover { transform: translateY(-2px); }
 
 /* Audience switch: pros first, clients and shop owners one tap away (main.js, Audience switch). The pro
    version shows by default; html.aud-client or html.aud-shop (a tap here, or a ?for=clients or ?for=shops
-   link) shows that version. data-aud-hide="client" (or "shop") hides an element in that version only. */
+   link) shows that version. data-aud-hide="client" (or "shop" or "pro") hides an element in that version only. */
 html:not(.aud-client) [data-aud="client"], html:not(.aud-shop) [data-aud="shop"],
 html.aud-client [data-aud="pro"], html.aud-shop [data-aud="pro"],
-html.aud-client [data-aud-hide="client"], html.aud-shop [data-aud-hide="shop"] { display: none !important; }
+html.aud-client [data-aud-hide="client"], html.aud-shop [data-aud-hide="shop"],
+html:not(.aud-client):not(.aud-shop) [data-aud-hide="pro"] { display: none !important; }
 .hero__line { display: block; }
 .aud {
   position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; padding: 4px; margin-bottom: clamp(18px, 1.6vw, 24px);
@@ -525,6 +526,13 @@ html:not(.js) .aud { display: none; }
 .hero h1 { max-width: 12em; }
 .hero .lead { margin-top: clamp(16px, 1.4vw, 20px); margin-inline: auto; max-width: 34em; text-wrap: pretty; }
 .hero__ctas { margin-top: clamp(24px, 2vw, 28px); display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+/* Pro version, under the button: the free days, then who they are for and what comes after (Dec 24 2026) */
+.hero__offer { flex: 0 0 100%; min-width: 0; }
+.hero__free { color: var(--cream); font-size: 1.0625rem; font-weight: 600; line-height: 1.4; text-wrap: balance; }
+.hero__terms { max-width: 40em; margin: 4px auto 0; color: var(--text-2); font-size: .875rem; line-height: 1.5; text-wrap: balance; }
+.hero__terms a { padding-block: 14px; color: var(--champ-l); text-decoration: underline; text-decoration-color: rgba(223, 185, 144, .45); text-underline-offset: 3px; }
+.hero__terms a:hover { text-decoration-color: var(--champ-l); }
+.hero__ctas .btn[data-aud="pro"] { white-space: normal; text-align: center; line-height: 1.2; } /* two lines only when one can't fit */
 .hero__strip { margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 22px; }
 .hero__meta { display: flex; flex-wrap: wrap; justify-content: center; row-gap: 6px; font-size: .8125rem; color: var(--text-3); letter-spacing: .02em; }
 .hero__meta li { display: inline-flex; align-items: center; }

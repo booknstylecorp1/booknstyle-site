@@ -66,10 +66,11 @@ const STORE_LINKS = {
     document.querySelectorAll('[data-live-only]').forEach((el) => { el.hidden = false; });
   }
 
-  /* ---------- Links to the waitlist carry this page's link tags ----------
+  /* ---------- Links to the waitlist, and to the page for pros, carry this page's link tags ----------
      A visitor who came from a tagged link (?utm_source=ig&utm_medium=bio, or a
      friend's ?ref=CODE) keeps those tags on every link to the waitlist, so the
-     sign-up is counted to the right place. A tag the link sets itself (role,
+     sign-up is counted to the right place, and on the pro button to
+     app.booknstyle.com/get/pro/ (its own ?c= tag stays). A tag the link sets itself (role,
      or the calculator's utm_campaign and utm_term) is never replaced. Each
      value is cut to 100 characters, as in calculator.js and waitlist.js. Only
      tags from the address bar; nothing else is added. calculator.js runs after
@@ -80,7 +81,7 @@ const STORE_LINKS = {
     try { params = new URLSearchParams(window.location.search); } catch (e) { return; }
     const carry = CARRY.filter((k) => params.get(k));
     if (!carry.length) return;
-    document.querySelectorAll('a[href^="waitlist/"], a[href^="/waitlist/"]').forEach((a) => {
+    document.querySelectorAll('a[href^="waitlist/"], a[href^="/waitlist/"], a[href^="https://app.booknstyle.com/get/pro/"]').forEach((a) => {
       const href = a.getAttribute('href');
       const hashAt = href.indexOf('#');
       const hash = hashAt < 0 ? '' : href.slice(hashAt);
